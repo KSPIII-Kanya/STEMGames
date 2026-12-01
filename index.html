@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b4d">
+  <meta name="description" content="STEM Creators — Let's Play and Learn! Choose a learning adventure.">
+  <title>STEM Creators | Let's Play and Learn!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap');
+    :root {
+      --navy:#171b4d; --blue:#5265f5; --yellow:#ffdc62; --pink:#ff7b9c;
+      --mint:#74e0c0; --purple:#a78bfa; --paper:#fffaf0; --muted:#69708e;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;color:var(--navy);font-family:'Nunito',sans-serif;background-color:#f5f3ff;
+      background-image:radial-gradient(#d8d5ff 1.3px,transparent 1.3px);background-size:22px 22px;overflow-x:hidden}
+    button,a{-webkit-tap-highlight-color:transparent}
+    .page{max-width:1120px;margin:auto;padding:22px 26px 30px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}
+    .brand{display:flex;align-items:center;gap:10px;font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.4px}
+    .brand-icon{width:43px;height:43px;border-radius:15px;background:var(--yellow);display:grid;place-items:center;font-size:25px;box-shadow:0 5px 0 #e7bd45;transform:rotate(-7deg)}
+    .brand small{display:block;font:900 9px 'Nunito',sans-serif;letter-spacing:2px;color:#72799b;margin-top:-5px}
+    .top-pill{background:#fff;border:2px solid #e6e3ff;border-radius:30px;padding:9px 15px;font-size:12px;font-weight:900;box-shadow:0 4px 0 #e6e3ff}
+    .top-pill span{color:#27ad88}
+    .hero{position:relative;isolation:isolate;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px;background:var(--navy);color:white;border-radius:34px;padding:45px 48px;overflow:hidden;box-shadow:0 12px 0 #c9c5f3;margin-bottom:42px}
+    .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;z-index:-1}
+    .hero:before{width:350px;height:350px;background:#343a83;right:-70px;top:-160px}
+    .hero:after{width:220px;height:220px;background:#252b6c;right:20%;bottom:-160px}
+    .eyebrow{display:inline-flex;align-items:center;gap:7px;background:#30366f;color:var(--yellow);padding:8px 13px;border-radius:30px;font-size:10px;font-weight:1000;letter-spacing:1.4px}
+    h1{font:800 clamp(48px,7vw,78px)/.91 'Baloo 2',sans-serif;letter-spacing:-2px;margin:20px 0 7px}
+    h1 span{color:var(--yellow)}
+    .hero-sub{font:800 23px 'Baloo 2',sans-serif;color:#aeeedb;margin:8px 0}
+    .hero-text{max-width:420px;color:#d3d7ff;font-size:14px;line-height:1.75;margin:10px 0 22px}
+    .scroll-cta{display:inline-flex;align-items:center;gap:9px;background:var(--yellow);color:var(--navy);text-decoration:none;padding:12px 19px;border-radius:14px;font-weight:1000;font-size:12px;box-shadow:0 5px 0 #d5ae3d;transition:.15s}
+    .scroll-cta:hover{transform:translateY(-3px);box-shadow:0 8px 0 #d5ae3d}
+    .play-art{height:260px;position:relative;display:grid;place-items:center}
+    .planet{width:180px;height:180px;border-radius:48% 52% 44% 56%;background:linear-gradient(145deg,#ffdf70,#ffb94e);display:grid;place-items:center;transform:rotate(-12deg);box-shadow:inset -12px -12px 0 #eaa344,0 15px 0 #10143b;position:relative}
+    .planet-face{font-size:78px;transform:rotate(12deg);filter:drop-shadow(0 5px 0 #e5a33e)}
+    .orbit{position:absolute;width:275px;height:100px;border:3px dashed #8d91e9;border-radius:50%;transform:rotate(-25deg)}
+    .float{position:absolute;display:grid;place-items:center;border-radius:18px;box-shadow:0 7px 0 #11163d;font-size:28px;animation:bob 3s ease-in-out infinite}
+    .float.f1{background:var(--pink);width:65px;height:65px;top:8px;left:12%;transform:rotate(-12deg)}
+    .float.f2{background:var(--mint);width:62px;height:62px;right:7%;top:28px;animation-delay:.5s}
+    .float.f3{background:var(--purple);width:60px;height:60px;bottom:4px;left:17%;animation-delay:1s}
+    .float.f4{background:var(--yellow);width:60px;height:60px;bottom:10px;right:10%;animation-delay:1.5s}
+    @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -9px}}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:0 3px 20px}
+    .section-kicker{font-size:10px;letter-spacing:2px;font-weight:1000;color:var(--blue)}
+    h2{font:800 32px 'Baloo 2',sans-serif;margin:2px 0 0;letter-spacing:-.7px}
+    .section-note{font-size:12px;font-weight:800;color:var(--muted);text-align:right}
+    .games{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .game-card{position:relative;display:flex;flex-direction:column;min-height:330px;border-radius:28px;padding:24px 25px 22px;overflow:hidden;text-decoration:none;color:var(--navy);border:3px solid white;box-shadow:0 9px 0 rgba(33,39,91,.12);transition:transform .18s,box-shadow .18s}
+    .game-card:hover,.game-card:focus-visible{transform:translateY(-7px) rotate(-.5deg);box-shadow:0 16px 0 rgba(33,39,91,.13);outline:none}
+    .math{background:#ffcfbd}.science{background:#cbd7ff}
+    .card-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+    .level{background:#fff9;border:1px solid #fff;padding:7px 11px;border-radius:30px;font-size:9px;font-weight:1000;letter-spacing:1px}
+    .arrow{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:21px;font-weight:900;transition:transform .2s}
+    .game-card:hover .arrow{transform:rotate(45deg)}
+    .game-art{position:absolute;right:25px;top:68px;width:145px;height:145px;border-radius:42% 58% 52% 48%;display:grid;place-items:center;transform:rotate(7deg);border:4px solid #fff8}
+    .math .game-art{background:#ff9b83}.science .game-art{background:#9eafff;transform:rotate(-8deg)}
+    .fraction-art{font:800 60px 'Baloo 2',sans-serif;color:#873d48;line-height:.8;text-align:center;transform:rotate(-7deg)}
+    .fraction-art small{display:block;border-top:5px solid #873d48;font-size:28px;margin-top:5px}
+    .magnet-art{font-size:83px;filter:drop-shadow(0 8px 0 #677bc5)}
+    .card-content{position:relative;z-index:2;margin-top:auto;max-width:68%}
+    .card-content h3{font:800 30px 'Baloo 2',sans-serif;line-height:1;margin:0 0 9px}
+    .card-content p{font-size:12px;line-height:1.65;font-weight:700;color:#424b70;margin:0 0 13px}
+    .creator{
+      display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;
+      margin-top:5px;padding:8px 13px 9px;border:2px dashed #fff;
+      border-radius:15px;background:#fff8;box-shadow:0 4px 0 #20264a24;
+      color:#555b7b;font-size:9px;font-weight:1000;letter-spacing:1.8px;
+      transform:rotate(-2deg);max-width:100%
+    }
+    .creator b{
+      display:block;font-family:'Baloo 2',sans-serif;font-size:clamp(17px,2.2vw,22px);
+      line-height:1.05;font-weight:800;letter-spacing:-.4px;color:var(--navy);
+      text-shadow:1.5px 1.5px 0 #fff;overflow-wrap:anywhere
+    }
+    .science .creator{transform:rotate(2deg)}
+    .creator::before{content:'★ MEET THE CREATOR!';font-size:8px;letter-spacing:1.5px;color:#6c568c}
+    .creator b::after{content:' ✨';font-size:14px}
+    .play-button{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:white;border-radius:12px;padding:10px 14px;margin-top:15px;font-size:10px;font-weight:1000;letter-spacing:.5px;box-shadow:0 4px 0 #52577d}
+    .bottom-banner{margin-top:25px;background:#fff;border:2px dashed #c9c5f3;border-radius:20px;padding:17px 20px;display:flex;align-items:center;gap:14px}
+    .plus{width:42px;height:42px;flex:0 0 42px;border-radius:14px;background:#fff0b8;display:grid;place-items:center;font-size:25px}
+    .bottom-banner strong{font:800 15px 'Baloo 2',sans-serif}
+    .bottom-banner p{font-size:11px;color:var(--muted);font-weight:700;margin:2px 0 0}
+    .soon{margin-left:auto;background:#eeeaff;color:#7770ad;border-radius:20px;padding:7px 10px;font-size:9px;font-weight:1000;letter-spacing:1px;white-space:nowrap}
+    footer{display:flex;justify-content:space-between;gap:10px;padding:25px 4px 5px;color:#747a9b;font-size:10px;font-weight:900;letter-spacing:.6px}
+    footer b{color:var(--pink)}
+    @media(max-width:760px){
+      .page{padding:15px 15px 24px}.topbar{margin-bottom:18px}.brand{font-size:17px}
+      .hero{grid-template-columns:1fr;padding:30px 25px 12px;gap:0;border-radius:27px;margin-bottom:35px}
+      h1{font-size:65px}.hero-text{font-size:13px}.play-art{height:225px}
+      .planet{width:145px;height:145px}.planet-face{font-size:64px}.orbit{width:235px}
+      .float.f1{left:8%;top:8px}.float.f2{right:7%;top:12px}.float.f3{left:10%;bottom:4px}.float.f4{right:7%;bottom:4px}
+      .section-head{align-items:start}.section-head h2{font-size:27px}.section-note{font-size:10px}
+      .games{grid-template-columns:1fr;gap:17px}.game-card{min-height:300px}
+      .game-art{width:130px;height:130px;right:20px;top:62px}.card-content{max-width:70%}
+      .bottom-banner{padding:14px;align-items:flex-start}.soon{display:none}
+    }
+    @media(max-width:380px){.top-pill{font-size:10px;padding:8px 10px}.hero{padding-left:20px;padding-right:20px}.card-content{max-width:74%}.game-art{right:10px;width:115px;height:115px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">✳</span><span>STEM CREATORS<small>THE PLAY & LEARN CLUB</small></span></div>
+      <div class="top-pill">🟢 <span>LET'S PLAY!</span></div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">✦ YOUR NEXT LEARNING ADVENTURE</div>
+        <h1>STEM<br><span>Creators!</span></h1>
+        <div class="hero-sub">Let's Play and Learn 🎉</div>
+        <p class="hero-text">Ready, player one? Jump into fun challenges, explore amazing ideas and learn something new while you play!</p>
+        <a class="scroll-cta" href="#adventures">CHOOSE YOUR GAME <span>➜</span></a>
+      </div>
+      <div class="play-art" aria-hidden="true">
+        <div class="orbit"></div>
+        <div class="planet"><span class="planet-face">🤩</span></div>
+        <div class="float f1">½</div><div class="float f2">🧲</div>
+        <div class="float f3">✦</div><div class="float f4">➕</div>
+      </div>
+    </section>
+
+    <section id="adventures">
+      <div class="section-head">
+        <div><div class="section-kicker">PICK A WORLD • START PLAYING</div><h2>Choose your adventure 🚀</h2></div>
+        <div class="section-note">2 adventures<br>waiting for you!</div>
+      </div>
+
+      <div class="games">
+        <a class="game-card math" href="mathgames.html">
+          <div class="card-top"><span class="level">🎮 PLAYER 1 & PLAYER 2</span><span class="arrow">↗</span></div>
+          <div class="game-art" aria-hidden="true"><div class="fraction-art">½<small>0.5</small></div></div>
+          <div class="card-content">
+            <h3>Math Games</h3>
+            <p>Challenge a friend! Play together and discover fractions and place value.</p>
+            <div class="creator">CREATOR: <b>Gayathri Pazhanivel</b></div>
+            <span class="play-button">LET'S PLAY <span>▶</span></span>
+          </div>
+        </a>
+
+        <a class="game-card science" href="magnetism.html">
+          <div class="card-top"><span class="level">🔍 SCIENCE EXPLORER</span><span class="arrow">↗</span></div>
+          <div class="game-art" aria-hidden="true"><div class="magnet-art">🧲</div></div>
+          <div class="card-content">
+            <h3>Magnetism</h3>
+            <p>Discover the magic of magnets with explanations, questions, answers and stories.</p>
+            <div class="creator">CREATOR: <b>Ramesh Devaraj</b></div>
+            <span class="play-button">START EXPLORING <span>▶</span></span>
+          </div>
+        </a>
+      </div>
+
+      <div class="bottom-banner">
+        <div class="plus">✨</div>
+        <div><strong>More fun adventures are on the way!</strong><p>New games and discoveries will appear here. Stay curious, explorer!</p></div>
+        <span class="soon">COMING SOON</span>
+      </div>
+    </section>
+
+    <footer><span>✳ STEM CREATORS</span><span>PLAY <b>•</b> EXPLORE <b>•</b> LEARN</span></footer>
+  </main>
+</body>
+</html>
