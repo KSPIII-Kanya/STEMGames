@@ -1,0 +1,3613 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <meta name="description" content="காந்தவியல் எட்டாம் வகுப்பு அறிவியல்" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>காந்தவியல் எட்டாம் வகுப்பு அறிவியல்</title>
+
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link id="pwa-icon" rel="icon" type="image/svg+xml" href="" />
+
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #eef2ff;
+      --bg-header: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #1d4ed8 100%);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-inverse: #ffffff;
+      --north-red: #ef4444;
+      --north-dark: #b91c1c;
+      --south-blue: #2563eb;
+      --south-dark: #1d4ed8;
+      --primary: #312e81;
+      --primary-hover: #1e1b4b;
+      --accent-teal: #0d9488;
+      --accent-amber: #d97706;
+      --accent-amber-light: #fef3c7;
+      --success: #16a34a;
+      --danger: #e11d48;
+      --border: #cbd5e1;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 22px rgba(15, 23, 42, 0.1);
+      --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-scale: 1;
+      --font-family: "Noto Sans Tamil", "Latha", "Vijaya", "Tamil Sangam MN", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER & TEACHER TOOLBAR */
+    header.app-header {
+      background: var(--bg-header);
+      color: var(--text-inverse);
+      padding: 0.85rem 1.25rem;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-magnet-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      font-weight: 900;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-magnet-badge span {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .brand-title h1 {
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tool-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.18s ease;
+    }
+
+    .tool-btn:hover, .tool-btn:focus-visible {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .tool-btn.active {
+      background: #fbbf24;
+      color: #0f172a;
+      border-color: #fbbf24;
+    }
+
+    .teacher-drawer {
+      background: #17153b;
+      color: #ffffff;
+      padding: 0.65rem 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      display: none;
+    }
+
+    .teacher-drawer.open {
+      display: block;
+    }
+
+    .teacher-drawer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .teacher-label {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #fde68a;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .teacher-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* MODULE NAVIGATION TABS (7 TABS) */
+    nav.module-nav {
+      max-width: 1440px;
+      width: 100%;
+      margin: 1rem auto 0;
+      padding: 0 1rem;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 1220px) {
+      .nav-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .nav-tab {
+      min-height: 56px;
+      padding: 0.55rem 0.6rem;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      border-color: var(--primary);
+      background: var(--bg-subtle);
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(49, 46, 129, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .nav-tab.tab-game.active {
+      background: linear-gradient(135deg, #b91c1c 0%, #1d4ed8 100%);
+      border-color: #1e1b4b;
+    }
+
+    .nav-tab.tab-story.active {
+      background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 100%);
+      border-color: #4c1d95;
+    }
+
+    .nav-icon {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    /* WORKSPACE, CARDS, CANVAS & CONTROLS */
+    main.workspace {
+      max-width: 1440px;
+      width: 100%;
+      margin: 1rem auto 2rem;
+      padding: 0 1rem;
+      flex: 1;
+    }
+
+    .module-section {
+      display: none;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .module-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 2px solid #e2e8f0;
+      box-shadow: var(--shadow-md);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px dashed #e2e8f0;
+    }
+
+    .module-title {
+      font-size: clamp(1.15rem, 2.3vw, 1.55rem);
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* COLLAPSIBLE REASON ("காரணம்") DRAWER AT BOTTOM */
+    .reason-box-wrapper {
+      margin-top: 1.15rem;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 2px solid #f59e0b;
+      background: #fffbeb;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reason-toggle-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 0.85rem 1.2rem;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: none;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #78350f;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      transition: background 0.2s ease;
+    }
+
+    .reason-toggle-btn:hover {
+      background: linear-gradient(135deg, #fde68a 0%, #fcd34d 100%);
+    }
+
+    .reason-toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .reason-chevron {
+      font-size: 1rem;
+      transition: transform 0.25s ease;
+    }
+
+    .reason-box-wrapper.open .reason-chevron {
+      transform: rotate(180deg);
+    }
+
+    .reason-content-panel {
+      display: none;
+      padding: 1.1rem 1.25rem;
+      background: #ffffff;
+      border-top: 2px dashed #fcd34d;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .reason-box-wrapper.open .reason-content-panel {
+      display: block;
+    }
+
+    .reason-text {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.75;
+      margin-bottom: 0.9rem;
+    }
+
+    .reason-audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .canvas-stage {
+      width: 100%;
+      background: #f8fafc;
+      border: 2.5px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      touch-action: none;
+      box-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    canvas.sim-canvas {
+      display: block;
+      width: 100%;
+      height: 430px;
+      cursor: grab;
+    }
+
+    canvas.sim-canvas:active {
+      cursor: grabbing;
+    }
+
+    @media (max-width: 640px) {
+      canvas.sim-canvas {
+        height: 360px;
+      }
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-red {
+      background: var(--north-red);
+      color: #ffffff;
+    }
+
+    .btn-red:hover {
+      background: var(--north-dark);
+    }
+
+    .btn-blue {
+      background: var(--south-blue);
+      color: #ffffff;
+    }
+
+    .btn-blue:hover {
+      background: var(--south-dark);
+    }
+
+    .btn-teal {
+      background: var(--accent-teal);
+      color: #ffffff;
+    }
+
+    .btn-teal:hover {
+      background: #0f766e;
+    }
+
+    .btn-amber {
+      background: var(--accent-amber);
+      color: #ffffff;
+    }
+
+    .btn-amber:hover {
+      background: #b45309;
+    }
+
+    .btn-purple {
+      background: #7c3aed;
+      color: #ffffff;
+    }
+
+    .btn-purple:hover {
+      background: #6d28d9;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 2px solid var(--border);
+    }
+
+    .btn-outline:hover, .btn-outline.active {
+      border-color: var(--primary);
+      background: var(--bg-subtle);
+      color: var(--primary);
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .control-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+    }
+
+    .control-card-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .pole-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .dot-n {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      background: var(--north-red);
+      display: inline-block;
+    }
+
+    .dot-s {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      background: var(--south-blue);
+      display: inline-block;
+    }
+
+    /* MODULE 5: QUIZ */
+    .quiz-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 0.65rem;
+      text-align: center;
+    }
+
+    .stat-lbl {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .quiz-card-inner {
+      background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);
+      border: 2px solid #c7d2fe;
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.1rem;
+      text-align: center;
+    }
+
+    .quiz-topic-badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+    }
+
+    .quiz-q-text {
+      font-size: clamp(1.12rem, 2.3vw, 1.48rem);
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 1.15rem;
+      line-height: 1.5;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.75rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .quiz-opt-btn {
+      min-height: 58px;
+      padding: 0.75rem 1rem;
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt-btn:hover {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+
+    .quiz-opt-btn.correct {
+      background: var(--success);
+      border-color: #15803d;
+      color: #ffffff;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: var(--danger);
+      border-color: #be123c;
+      color: #ffffff;
+    }
+
+    .quiz-reason-panel {
+      display: none;
+      max-width: 820px;
+      margin: 1.15rem auto 0;
+      padding: 1.05rem 1.2rem;
+      border-radius: var(--radius-md);
+      text-align: left;
+      border: 2.5px solid #cbd5e1;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .quiz-reason-panel.show {
+      display: block;
+    }
+
+    .quiz-reason-panel.is-correct {
+      background: #f0fdf4;
+      border-color: #22c55e;
+      color: #14532d;
+    }
+
+    .quiz-reason-panel.is-wrong {
+      background: #fff1f2;
+      border-color: #f43f5e;
+      color: #881337;
+    }
+
+    .quiz-reason-status {
+      font-size: 1.12rem;
+      font-weight: 900;
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .quiz-reason-body {
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.65;
+      color: #1e293b;
+      margin-bottom: 0.85rem;
+    }
+
+    .quiz-reason-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    /* MODULE 6: விளையாட்டுப் போட்டி (TUG OF WAR ARENA) */
+    .tug-arena-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 0.85rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1024px) {
+      .tug-arena-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .team-panel {
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 3px solid;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .team-panel.team-1 {
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+      border-color: #2563eb;
+    }
+
+    .team-panel.team-2 {
+      background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
+      border-color: #dc2626;
+    }
+
+    .team-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-sm);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .team-1 .team-header-bar {
+      background: #1d4ed8;
+    }
+
+    .team-2 .team-header-bar {
+      background: #dc2626;
+    }
+
+    .team-q-box {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      border: 2px solid rgba(15, 23, 42, 0.12);
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-bottom: 0.75rem;
+      line-height: 1.45;
+    }
+
+    .team-opts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .team-opt-btn {
+      min-height: 52px;
+      padding: 0.6rem 0.8rem;
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .team-1 .team-opt-btn:hover:not(:disabled) {
+      border-color: #1d4ed8;
+      background: #eff6ff;
+    }
+
+    .team-2 .team-opt-btn:hover:not(:disabled) {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .team-opt-btn.hit-correct {
+      background: #16a34a !important;
+      border-color: #14532d !important;
+      color: #ffffff !important;
+    }
+
+    .team-opt-btn.hit-wrong {
+      background: #e11d48 !important;
+      border-color: #881337 !important;
+      color: #ffffff !important;
+    }
+
+    .team-status-strip {
+      margin-top: 0.65rem;
+      min-height: 36px;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.75);
+      color: #1e293b;
+    }
+
+    .tug-center-stage {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: var(--radius-lg);
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tug-scoreboard {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #cbd5e1;
+      font-weight: 900;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    canvas#canvas-tug {
+      width: 100%;
+      height: 310px;
+      display: block;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 72%, #dcfce7 72%, #bbf7d0 100%);
+      border: 2px solid #cbd5e1;
+    }
+
+    .tug-winner-banner {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+      border: 2.5px solid #ca8a04;
+      color: #713f12;
+      font-size: 1.12rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .tug-winner-banner.show {
+      display: block;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    /* MODULE 7: STORY CARTOON & SIMULATION */
+    .story-stage {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      border: 3px solid #f59e0b;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .scene-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .scene-badge {
+      background: #7c3aed;
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .audio-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cartoon-canvas-wrap {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    canvas#storyCanvas {
+      background: #ffffff;
+      border-radius: 10px;
+      max-width: 100%;
+      border: 1px solid #cbd5e1;
+    }
+
+    .subtitle-box {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 16px 20px;
+      border-radius: 14px;
+      margin-top: 14px;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      min-height: 105px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .story-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .dot.active {
+      background: #7c3aed;
+      transform: scale(1.25);
+    }
+
+    .magic-demo-box {
+      margin-top: 14px;
+      background: #fffbeb;
+      border: 2px dashed #d97706;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .full-story-toggle {
+      margin-top: 18px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 15px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .full-story-text {
+      display: none;
+      margin-top: 12px;
+      line-height: 1.85;
+      color: #334155;
+      text-align: left;
+    }
+
+    .full-story-text p {
+      margin-bottom: 12px;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(110px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+      transition: transform 0.3s ease;
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer.app-footer {
+      text-align: center;
+      padding: 1.15rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      border-top: 2px solid #cbd5e1;
+      background: #ffffff;
+      line-height: 1.75;
+    }
+
+    .creator-credit {
+      margin-top: 0.3rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast-box" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <!-- HEADER & TEACHER TOOLBAR -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-magnet-badge" aria-hidden="true">
+          <span style="background:#ef4444;">N</span>
+          <span style="background:#2563eb;">S</span>
+        </div>
+        <div class="brand-title">
+          <h1>காந்தவியல் எட்டாம் வகுப்பு அறிவியல்</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="tool-btn active" id="btn-sound">
+          <span>🔊</span>
+          <span id="sound-label">ஒலி: உண்டு</span>
+        </button>
+        <button type="button" class="tool-btn" id="btn-teacher">
+          <span>👩‍🏫</span>
+          <span>ஆசிரியர் கருவிகள்</span>
+        </button>
+        <button type="button" class="tool-btn" id="btn-install" style="display:none;">
+          <span>📲</span>
+          <span>ஆப் நிறுவு</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="teacher-drawer" id="teacher-drawer">
+      <div class="teacher-drawer-inner">
+        <div class="teacher-label">
+          <span>🏫</span>
+          <span>ஆசிரியர் பலகைக் கருவிகள் (Smartboard Tools):</span>
+        </div>
+        <div class="teacher-controls">
+          <button type="button" class="tool-btn" id="btn-font-dec" aria-label="எழுத்து சிறிதாக்கு">A-</button>
+          <button type="button" class="tool-btn" id="btn-font-inc" aria-label="எழுத்து பெரிதாக்கு">A+</button>
+          <button type="button" class="tool-btn" id="btn-fullscreen">
+            <span>⛶</span>
+            <span>முழுத்திரை</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MODULE NAVIGATION TABS (7 TABS) -->
+  <nav class="module-nav" aria-label="காந்தவியல் செயல்பாடுகள்">
+    <div class="nav-grid">
+      <button type="button" class="nav-tab active" data-mod="mod-field">
+        <span class="nav-icon">🧭</span>
+        <span>1. காந்தப்புலம்</span>
+      </button>
+      <button type="button" class="nav-tab" data-mod="mod-poles">
+        <span class="nav-icon">🧲</span>
+        <span>2. கவரும் &amp; விலக்கும் பண்பு</span>
+      </button>
+      <button type="button" class="nav-tab" data-mod="mod-earth">
+        <span class="nav-icon">🌍</span>
+        <span>3. புவி ஒரு காந்தம்</span>
+      </button>
+      <button type="button" class="nav-tab" data-mod="mod-maglev">
+        <span class="nav-icon">🚄</span>
+        <span>4. மின்காந்த ரயில்</span>
+      </button>
+      <button type="button" class="nav-tab" data-mod="mod-quiz">
+        <span class="nav-icon">🏆</span>
+        <span>5. வினாடி வினா (30)</span>
+      </button>
+      <button type="button" class="nav-tab tab-game" data-mod="mod-tug">
+        <span class="nav-icon">🪢</span>
+        <span>6. விளையாட்டுப் போட்டி</span>
+      </button>
+      <button type="button" class="nav-tab tab-story" data-mod="mod-story">
+        <span class="nav-icon">📖</span>
+        <span>7. கதை</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace">
+
+    <!-- ACTIVITY 1 -->
+    <section id="mod-field" class="module-section active" aria-labelledby="h-field">
+      <div class="card">
+        <div class="module-header">
+          <h2 class="module-title" id="h-field">🧭 ஆக்டிவிட்டி 1: காந்தப்புலம் &amp; இரும்புப் பொருள் ஈர்ப்பு</h2>
+        </div>
+
+        <div class="pole-legend">
+          <span class="legend-item"><span class="dot-n"></span> வடமுனை (N - சிவப்பு)</span>
+          <span class="legend-item"><span class="dot-s"></span> தென்முனை (S - நீலம்)</span>
+          <span class="legend-item">⭕ புள்ளி வட்டம்: <strong>காந்தப்புல எல்லை</strong></span>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="canvas-field" class="sim-canvas" aria-label="காந்தப்புலம் மற்றும் இரும்புப் பொருள் ஈர்ப்பு சோதனை"></canvas>
+        </div>
+
+        <div class="controls-bar">
+          <button type="button" class="btn btn-amber" id="btn-reset-nail">🔩 இரும்பு ஆணியை வெளியே வை</button>
+          <button type="button" class="btn btn-teal" id="btn-toggle-lines">〰️ விசைக்கோடுகள்: காட்டு</button>
+          <button type="button" class="btn btn-outline" id="btn-flip-field-magnet">🔄 துருவங்களை மாற்று (N ↔ S)</button>
+          <button type="button" class="btn btn-outline" id="btn-sprinkle-iron">✨ இரும்புத் துகள்களைத் தூவு</button>
+        </div>
+
+        <div class="reason-box-wrapper" id="reason-box-1">
+          <button type="button" class="reason-toggle-btn" data-target="reason-box-1" aria-expanded="false">
+            <span class="reason-toggle-left">
+              <span>💡</span>
+              <span>காரணம் (விடையைத் தெரிந்துகொள்ளத் தொடவும்)</span>
+            </span>
+            <span class="reason-chevron">▼</span>
+          </button>
+          <div class="reason-content-panel">
+            <p class="reason-text">
+              காந்தத்தைச் சுற்றி அதன் காந்த விசை உணரப்படும் பகுதியே <strong>காந்தப்புலம்</strong> ஆகும். இரும்பு ஆணி காந்தப்புல எல்லைக்கு வெளியே இருக்கும்போது ஈர்க்கப்படாது; காந்தப்புலத்திற்குள் சென்றவுடன் காந்த விசையால் உள்நோக்கி ஈர்க்கப்பட்டு காந்த முனையில் ஒட்டிக்கொள்ளும். இரும்புத் துகள்களைத் தூவும்போது, அவை <strong>வடமுனையிலிருந்து (N) தென்முனைக்கு (S)</strong> கோள வடிவ வளையமாகச் செல்லும் காந்த விசைக்கோடுகளின் வடிவத்திலேயே இயற்கையாக ஒழுங்கமைகின்றன.
+            </p>
+            <div class="reason-audio-row">
+              <button type="button" class="btn btn-primary" id="btn-speak-field">🔊 வாசித்துக் காட்டு</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITY 2 -->
+    <section id="mod-poles" class="module-section" aria-labelledby="h-poles">
+      <div class="card">
+        <div class="module-header">
+          <h2 class="module-title" id="h-poles">🧲 ஆக்டிவிட்டி 2: கவரும் &amp; விலக்கும் பண்பு மற்றும் காந்த விசைக்கோடுகள்</h2>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="canvas-poles" class="sim-canvas" aria-label="இரண்டு சட்டக் காந்தங்களின் கவர்ச்சி, விலகல் மற்றும் காந்த விசைக்கோடுகள்"></canvas>
+        </div>
+
+        <div class="controls-bar">
+          <button type="button" class="btn btn-red" id="btn-flip-left-mag">🔄 முதல் காந்தம் துருவம் மாற்று</button>
+          <button type="button" class="btn btn-blue" id="btn-flip-right-mag">🔄 இரண்டாம் காந்தம் துருவம் மாற்று</button>
+          <button type="button" class="btn btn-outline" id="btn-reset-poles">🔄 ஆரம்ப நிலைக்கு வை</button>
+        </div>
+
+        <div class="reason-box-wrapper" id="reason-box-2">
+          <button type="button" class="reason-toggle-btn" data-target="reason-box-2" aria-expanded="false">
+            <span class="reason-toggle-left">
+              <span>💡</span>
+              <span>காரணம் (விடையைத் தெரிந்துகொள்ளத் தொடவும்)</span>
+            </span>
+            <span class="reason-chevron">▼</span>
+          </button>
+          <div class="reason-content-panel">
+            <p class="reason-text">
+              காந்த விசைக்கோடுகள் காந்தத்திற்கு வெளியே <strong>வடமுனையிலிருந்து (N) தென்முனையை (S)</strong> நோக்கிச் செல்லும். காந்தத்திற்கு உள்ளே <strong>தென்முனையிலிருந்து (S) வடமுனையை (N)</strong> நோக்கிச் செல்லும். மேலும், <strong>காந்த விசைக்கோடுகள் ஒன்றையொன்று வெட்டிக்கொள்ளாது</strong>. இந்தக் காரணங்களால் <strong>ஒத்த துருவங்கள் (N – N அல்லது S – S) விலக்குகின்றன</strong>; <strong>எதிர்த் துருவங்கள் (N – S அல்லது S – N) ஈர்க்கின்றன</strong>.
+            </p>
+            <div class="reason-audio-row">
+              <button type="button" class="btn btn-primary" id="btn-speak-poles">🔊 வாசித்துக் காட்டு</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITY 3 -->
+    <section id="mod-earth" class="module-section" aria-labelledby="h-earth">
+      <div class="card">
+        <div class="module-header">
+          <h2 class="module-title" id="h-earth">🌍 ஆக்டிவிட்டி 3: புவி ஒரு மாபெரும் காந்தம் &amp; திசைகாட்டும் பண்பு</h2>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="canvas-earth" class="sim-canvas" aria-label="புவி காந்தம் மற்றும் தொங்கவிடப்பட்ட பெரிய சட்டக் காந்தம்"></canvas>
+        </div>
+
+        <div class="controls-bar">
+          <button type="button" class="btn btn-red" id="btn-flip-suspended-ss">🔄 காந்தத்தைத் திருப்பி வை (S – S எதிரெதிரே)</button>
+          <button type="button" class="btn btn-amber" id="btn-spin-earth-compass">🌀 காந்தத்தை 90° திருப்பி விடு</button>
+        </div>
+
+        <div class="reason-box-wrapper" id="reason-box-3">
+          <button type="button" class="reason-toggle-btn" data-target="reason-box-3" aria-expanded="false">
+            <span class="reason-toggle-left">
+              <span>💡</span>
+              <span>காரணம் (விடையைத் தெரிந்துகொள்ளத் தொடவும்)</span>
+            </span>
+            <span class="reason-chevron">▼</span>
+          </button>
+          <div class="reason-content-panel">
+            <p class="reason-text">
+              புவியின் <strong>வட துருவத்தில் (N) புவிக் காந்தத்தின் தென் துருவமும் (Sm)</strong>, <strong>தென் துருவத்தில் (S) புவிக் காந்தத்தின் வட துருவமும் (Nm)</strong> அமைந்துள்ளன. நடுவில் தொங்கவிடப்பட்ட காந்தத்தை நாம் <strong>S – S எதிரெதிரே</strong> வரும்படி திருப்பி வைத்தாலும், <strong>ஒத்த துருவங்கள் ஒன்றையொன்று விலக்கும் பண்பால்</strong> காந்தம் தானாகச் சுழன்று, எதிர்த் துருவ ஈர்ப்பினால் (<strong>N → Sm</strong> மற்றும் <strong>S → Nm</strong>) பழைய வடக்கு - தெற்கு நிலைக்கே வந்து நிற்கிறது.
+            </p>
+            <div class="reason-audio-row">
+              <button type="button" class="btn btn-primary" id="btn-speak-earth">🔊 வாசித்துக் காட்டு</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITY 4 -->
+    <section id="mod-maglev" class="module-section" aria-labelledby="h-maglev">
+      <div class="card">
+        <div class="module-header">
+          <h2 class="module-title" id="h-maglev">🚄 ஆக்டிவிட்டி 4: மின்காந்த ரயில் (மேக்லெவ் தொடர் வண்டி)</h2>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="canvas-maglev" class="sim-canvas" aria-label="மின்காந்த ரயில் மிதத்தல் மற்றும் இயக்கம்"></canvas>
+        </div>
+
+        <div class="control-grid">
+          <div class="control-card">
+            <div class="control-card-title">
+              <span>1️⃣ காந்த விலக்கல் (மிதக்க வைத்தல்)</span>
+              <span id="lbl-levitate" style="color:#ef4444; font-weight:900;">நிறுத்தம்</span>
+            </div>
+            <button type="button" class="btn btn-red" id="btn-toggle-levitate" style="width:100%;">
+              🧲 காந்த விலக்கலை இயக்கு (மேலே மிதக்க வை)
+            </button>
+          </div>
+
+          <div class="control-card">
+            <div class="control-card-title">
+              <span>2️⃣ மின்காந்த உந்துவிசை (வேகம்)</span>
+              <span id="lbl-speed" style="color:#1d4ed8; font-weight:900;">0 கி.மீ./மணி</span>
+            </div>
+            <input type="range" id="range-maglev-speed" min="0" max="500" step="25" value="0" aria-label="மின்காந்த ரயில் வேகம்" />
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#475569; margin-top:0.35rem;">
+              <span>0 கி.மீ./மணி</span>
+              <span>250 கி.மீ./மணி</span>
+              <span>500 கி.மீ./மணி (உச்ச வேகம்)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reason-box-wrapper" id="reason-box-4">
+          <button type="button" class="reason-toggle-btn" data-target="reason-box-4" aria-expanded="false">
+            <span class="reason-toggle-left">
+              <span>💡</span>
+              <span>காரணம் (விடையைத் தெரிந்துகொள்ளத் தொடவும்)</span>
+            </span>
+            <span class="reason-chevron">▼</span>
+          </button>
+          <div class="reason-content-panel">
+            <p class="reason-text">
+              மேக்லெவ் (Maglev) மின்காந்த ரயிலுக்குச் <strong>சக்கரங்கள் கிடையாது</strong>. <strong>ஒத்த துருவங்கள் ஒன்றையொன்று விலக்குகின்றன</strong> என்ற காரணத்தால் இது தண்டவாளத்திற்கு மேலே மிதக்கும். மேலும், <strong>வேறு துருவங்கள் ஒன்றையொன்று ஈர்க்கும்</strong> பண்பாலும், <strong>ஒத்த துருவங்கள் ஒன்றையொன்று விலக்கும்</strong> பண்பாலும் (ஈர்க்கும் திசையாலும் விலக்கும் திசையாலும்) இந்த ரயில் முன்னோக்கிச் செல்கிறது. சக்கர உராய்வு இல்லாததால் இதில் <strong>ஒலி மாசுபாடு கிடையாது</strong>; மணிக்கு <strong>500 கி.மீ.</strong> வேகத்தில் மிக விரைவாகப் பயணிக்கும்.
+            </p>
+            <div class="reason-audio-row">
+              <button type="button" class="btn btn-primary" id="btn-speak-maglev">🔊 வாசித்துக் காட்டு</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITY 5 -->
+    <section id="mod-quiz" class="module-section" aria-labelledby="h-quiz">
+      <div class="card">
+        <div class="module-header">
+          <h2 class="module-title" id="h-quiz">🏆 ஆக்டிவிட்டி 5: 30 வினாக்கள் கொண்ட வகுப்பறை வினாடி வினா</h2>
+          <button type="button" class="btn btn-outline" id="btn-restart-quiz">🔄 மீண்டும் தொடங்கு</button>
+        </div>
+
+        <div class="quiz-stats">
+          <div class="stat-box">
+            <div class="stat-lbl">கேள்வி எண்</div>
+            <div class="stat-num" id="q-num">1 / 30</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">மதிப்பெண்</div>
+            <div class="stat-num" id="q-score">⭐ 0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-lbl">தேர்ச்சி நிலை</div>
+            <div class="stat-num" id="q-rank">🌱 கற்றல்</div>
+          </div>
+        </div>
+
+        <div class="quiz-card-inner">
+          <div class="quiz-topic-badge" id="quiz-topic-badge">காந்தவியல் எட்டாம் வகுப்பு அறிவியல்</div>
+          <div class="quiz-q-text" id="quiz-question-text"></div>
+          <div class="quiz-options" id="quiz-options-grid"></div>
+
+          <div class="quiz-reason-panel" id="quiz-reason-panel" aria-live="polite">
+            <div class="quiz-reason-status" id="quiz-reason-status"></div>
+            <div class="quiz-reason-body" id="quiz-reason-body"></div>
+            <div class="quiz-reason-actions">
+              <button type="button" class="btn btn-primary" id="btn-speak-quiz-reason">🔊 காரணத்தை மீண்டும் கேள்</button>
+              <button type="button" class="btn btn-teal" id="btn-next-q">➡️ அடுத்த கேள்வி</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITY 6: விளையாட்டுப் போட்டி -->
+    <section id="mod-tug" class="module-section" aria-labelledby="h-tug">
+      <div class="card">
+        <div class="module-header">
+          <h2 class="module-title" id="h-tug">🪢 ஆக்டிவிட்டி 6: விளையாட்டுப் போட்டி (இரு அணிகள்)</h2>
+          <button type="button" class="btn btn-amber" id="btn-restart-tug">🔄 புதிய போட்டி தொடங்கு</button>
+        </div>
+
+        <div class="tug-arena-grid">
+          <div class="team-panel team-1">
+            <div>
+              <div class="team-header-bar">
+                <span>🔵 அணி 1 (இடது)</span>
+                <span id="t1-score-badge">புள்ளிகள்: 0</span>
+              </div>
+              <div class="team-q-box" id="t1-q-text">கேள்வி தயாராகிறது...</div>
+              <div class="team-opts-list" id="t1-opts-box"></div>
+            </div>
+            <div class="team-status-strip" id="t1-status">சரியான விடையைத் தொட்டு கயிற்றை இழுக்கவும்!</div>
+          </div>
+
+          <div class="tug-center-stage">
+            <div class="tug-scoreboard">
+              <span style="color:#1d4ed8;">🔵 அணி 1: <strong id="tug-p1-pts">0</strong></span>
+              <span id="tug-timer" style="background:#e2e8f0; padding:0.2rem 0.6rem; border-radius:999px;">⏱️ 00:00</span>
+              <span style="color:#dc2626;">🔴 அணி 2: <strong id="tug-p2-pts">0</strong></span>
+            </div>
+
+            <canvas id="canvas-tug" aria-label="இரு அணிகள் விளையாட்டுப் போட்டி"></canvas>
+
+            <div class="tug-winner-banner" id="tug-winner-banner"></div>
+          </div>
+
+          <div class="team-panel team-2">
+            <div>
+              <div class="team-header-bar">
+                <span>🔴 அணி 2 (வலது)</span>
+                <span id="t2-score-badge">புள்ளிகள்: 0</span>
+              </div>
+              <div class="team-q-box" id="t2-q-text">கேள்வி தயாராகிறது...</div>
+              <div class="team-opts-list" id="t2-opts-box"></div>
+            </div>
+            <div class="team-status-strip" id="t2-status">சரியான விடையைத் தொட்டு கயிற்றை இழுக்கவும்!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITY 7: கதை (மந்திர மோதிரமும் மாயக் குச்சியும்) -->
+    <section id="mod-story" class="module-section" aria-labelledby="h-story">
+      <div class="card">
+        <div class="module-header">
+          <h2 class="module-title" id="h-story">📖 7. கதை: மந்திர மோதிரமும் மாயக் குச்சியும்</h2>
+        </div>
+
+        <div class="story-stage">
+          <div class="scene-header">
+            <span class="scene-badge" id="sceneBadge">காட்சி 1 / 6</span>
+            <div class="audio-controls">
+              <button type="button" class="btn btn-teal" id="btn-story-speak-scene">🔊 இந்தக் காட்சியை வாசி (Audio)</button>
+              <button type="button" class="btn btn-purple" id="btn-story-play-all">▶️ முழு கதையையும் கார்ட்டூனாக இயக்கு</button>
+              <button type="button" class="btn btn-red" id="btn-story-stop">⏹️ நிறுத்து</button>
+            </div>
+          </div>
+
+          <div class="cartoon-canvas-wrap">
+            <canvas id="storyCanvas" width="760" height="330"></canvas>
+          </div>
+
+          <div class="magic-demo-box" id="magicDemoBox" style="display:none;">
+            <p style="font-weight:800; color:#92400e; margin-bottom:8px;">🧪 சாமியாரின் மாயக் குச்சி சோதனை:</p>
+            <button type="button" class="btn btn-amber" id="btn-demo-no">1. மோதிரம் இல்லாமல் குச்சியைச் சுற்று (NO)</button>
+            <button type="button" class="btn btn-teal" id="btn-demo-yes">2. ₹5,000 மந்திர மோதிரம் போட்டுத் தொட்டுக் கும்பிடு (YES)</button>
+          </div>
+
+          <div class="subtitle-box" id="storySubtitle"></div>
+
+          <div class="story-nav">
+            <button type="button" class="btn btn-primary" id="btn-prev-scene">⬅️ முந்தைய காட்சி</button>
+            <div class="dots" id="sceneDots"></div>
+            <button type="button" class="btn btn-primary" id="btn-next-scene">அடுத்த காட்சி ➡️</button>
+          </div>
+        </div>
+
+        <div class="full-story-toggle">
+          <button type="button" class="btn btn-purple" id="btn-toggle-full-story">📖 முழு கதையையும் எழுத்து வடிவில் படிக்க / மறைக்க</button>
+          <div class="full-story-text" id="fullStoryText">
+            <h3 style="color:#6d28d9; margin-bottom:10px;">7. கதை: மந்திர மோதிரமும் மாயக் குச்சியும்</h3>
+            <p>நிலா என்ற பத்தாம் வகுப்பு மாணவி படிப்பதற்கு மிகவும் சிரமப்பட்டாள். "நாம் பரீட்சையில் பாஸ் ஆவோமா, மாட்டோமா?" என்ற கவலையோடும் வருத்தத்தோடும் இருந்தாள். அப்போது ஊரில் உள்ள ஒரு சாமியாரைப் பார்க்கச் சென்றாள்.</p>
+            <p>சாமியார் அவளிடம், "சரி, நீ பாஸ் ஆவாயா இல்லையா என்று பார்க்கலாம்" என்று சொல்லி, தன் முன்னால் தொங்கவிடப்பட்டிருந்த மாயக் குச்சியைச் சுற்றிவிட்டார். அந்தக் குச்சியின் ஒரு பக்கம் 'YES' என்றும், மறுபக்கம் 'NO' என்றும் எழுதப்பட்டிருந்தது. குச்சி சுற்றிவிட்டு நிலாவின் பக்கம் <b>'NO'</b> என்று வந்து நின்றது! அதைப் பார்த்த சாமியார், "நீ பாஸ் ஆக மாட்டாய்!" என்று சொல்லிவிட்டார். நிலா அங்கேயே சோகமாக உட்கார்ந்துவிட்டாள்.</p>
+            <p>உடனே சாமியார், "சரி கவலைப்படாதே! என்னிடம் ஒரு சக்திவாய்ந்த மந்திர மோதிரம் இருக்கிறது. அதன் விலை 5,000 ரூபாய். அதை வாங்கி அணிந்துகொண்டு, தினமும் அதிகாலை 4 மணிக்கும், இரவு 11 மணிக்கும் குளித்துவிட்டு பூஜை செய்து வந்தால் உன்னுடைய ரிசல்ட் மாறும். நீ வேண்டுமென்றால் ஒரு முறை முயற்சி செய்து பார்!" என்றார்.</p>
+            <p>நிலாவும் அந்த மோதிரத்தை வாங்கிக்கொண்டு, அடுத்த நாள் அதிகாலை 4 மணிக்கு எழுந்து குளித்துவிட்டு, இரவு 11 மணிக்கும் குளித்துவிட்டு பூஜை செய்தாள். மறுநாள் அந்த மந்திர மோதிரத்தை விரலில் அணிந்துகொண்டு, சாமியாரிடம் வந்து அந்தக் குச்சியைப் பக்தியுடன் தொட்டுக் கும்பிட்டாள். என்ன ஆச்சரியம்! அவள் மோதிரத்தோடு கிட்டே போனதுமே, அந்தக் குச்சி தானாக <b>'NO'</b> பக்கத்திலிருந்து <b>'YES'</b> பக்கத்திற்குத் திரும்பியது!</p>
+            <p>அதைப் பார்த்த சாமியார் புன்னகையுடன், "பார்த்தாயா! இனி நீ பாஸ் ஆவதை யாராலும் மாற்ற முடியாது! ஆனால் ஒரு விஷயம் — காலை 4 மணிக்கும் இரவு 11 மணிக்கும் பூஜை செய்த பிறகு உனக்குத் தூக்கம் வரவில்லை என்றால், அந்த நேரத்தில் சும்மா டைம் பாஸுக்காகப் புத்தகத்தை எடுத்துப் படி!" என்று சொல்லி நம்பிக்கை கொடுத்து அனுப்பினார்.</p>
+            <p>நிலாவும் சாமியார் சொன்னபடியே டைம் பாஸுக்காகப் படிக்க ஆரம்பித்தாள். அதிகாலையிலும் இரவிலும் அமைதியாகப் படித்ததால் பாடங்கள் எளிதாகப் புரிந்தன. தேர்வு முடிந்து ரிசல்ட் வந்தபோது, நிலா மாவட்டத்திலேயே முதல் மாணவியாக வெற்றி பெற்றாள்!</p>
+            <p>மகிழ்ச்சியோடு சாமியாருக்கு நன்றி சொல்ல ஓடி வந்தாள் நிலா. அப்போது சாமியார் உண்மையைச் சொன்னார்: "மகளே, அது மந்திரக் குச்சியும் இல்லை, மந்திர மோதிரமும் இல்லை. அந்தக் குச்சியிலும் உன் மோதிரத்திலும் நான் <b>காந்த ஊசியை</b> வைத்திருந்தேன். <b>காந்தத்தின் ஒத்த துருவங்கள் ஒன்றையொன்று விலக்கும்; வெவ்வேறு துருவங்கள் ஒன்றையொன்று ஈர்க்கும்.</b> உன் மோதிரத்தில் இருந்த காந்தமும் குச்சியின் 'NO' பக்கத்தில் இருந்த காந்தமும் ஒரே துருவமாக இருந்ததால், நீ கிட்டே வந்ததும் அது விலகி 'YES' பக்கம் திரும்பியது! உனக்குள் படிக்கும் தன்னம்பிக்கையை விதைக்கவும், அதிகாலையில் எழுந்து படிக்க வைக்கவுமே நான் அப்படிச் செய்தேன். <b>மந்திரத்தை விட, உன் கடின உழைப்பும் விடாமுயற்சியும்தான் உன்னை மாவட்டத்தில் முதலிடம் பெற வைத்தது!</b>"</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <div><strong>காந்தவியல் எட்டாம் வகுப்பு அறிவியல்</strong></div>
+    <div class="creator-credit">
+      உருவாக்கியவர்: <strong>Ramesh D</strong> • STEM - Program Coordinator • Kanya Girls Education Program, Tiruvannamalai • Mobile: <strong>7010806887</strong>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function initPWA() {
+        try {
+          const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+            <rect width="192" height="192" rx="38" fill="#1e1b4b"/>
+            <rect x="44" y="40" width="52" height="112" rx="10" fill="#ef4444"/>
+            <rect x="96" y="40" width="52" height="112" rx="10" fill="#2563eb"/>
+            <text x="70" y="108" font-family="sans-serif" font-size="38" font-weight="bold" fill="#ffffff" text-anchor="middle">N</text>
+            <text x="122" y="108" font-family="sans-serif" font-size="38" font-weight="bold" fill="#ffffff" text-anchor="middle">S</text>
+          </svg>`;
+          const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+          document.getElementById("pwa-icon").href = iconUrl;
+
+          const manifest = {
+            name: "காந்தவியல் எட்டாம் வகுப்பு அறிவியல்",
+            short_name: "காந்தவியல்",
+            description: "காந்தவியல் எட்டாம் வகுப்பு அறிவியல்",
+            start_url: "./",
+            display: "standalone",
+            background_color: "#f1f5f9",
+            theme_color: "#1e1b4b",
+            lang: "ta",
+            icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" }]
+          };
+          document.getElementById("pwa-manifest").href =
+            "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
+
+          if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+            const swCode = `
+              const CACHE = 'kanthaviyal-v8';
+              self.addEventListener('install', e => self.skipWaiting());
+              self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+              self.addEventListener('fetch', e => {
+                e.respondWith(
+                  caches.match(e.request).then(r => r || fetch(e.request).then(res => {
+                    const c = res.clone();
+                    caches.open(CACHE).then(cache => cache.put(e.request, c)).catch(() => {});
+                    return res;
+                  }).catch(() => r))
+                );
+              });
+            `;
+            const swBlob = new Blob([swCode], { type: "application/javascript" });
+            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+          }
+        } catch (e) {}
+      }
+
+      const appState = {
+        sound: true,
+        fontScale: 1,
+        activeMod: "mod-field"
+      };
+
+      let audioCtx = null;
+      function playSound(type) {
+        if (!appState.sound) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (type === "click") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.start(now);
+            osc.stop(now + 0.1);
+          } else if (type === "attract") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.22);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          } else if (type === "repel") {
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.exponentialRampToValueAtTime(160, now + 0.24);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+            osc.start(now);
+            osc.stop(now + 0.27);
+          } else if (type === "success") {
+            [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+              const o = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              o.type = "triangle";
+              o.connect(g);
+              g.connect(audioCtx.destination);
+              o.frequency.setValueAtTime(f, now + i * 0.08);
+              g.gain.setValueAtTime(0.15, now + i * 0.08);
+              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
+              o.start(now + i * 0.08);
+              o.stop(now + i * 0.08 + 0.26);
+            });
+          }
+        } catch (e) {}
+      }
+
+      function speakTamil(text, onEndCallback = null) {
+        if (!appState.sound) return;
+        try {
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = "ta-IN";
+            u.rate = 0.94;
+            const voices = window.speechSynthesis.getVoices();
+            const ta = voices.find(v => v.lang && v.lang.toLowerCase().includes("ta"));
+            if (ta) u.voice = ta;
+            if (onEndCallback) u.onend = onEndCallback;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (e) {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast-box");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+      }
+
+      function setupCanvasResolution(canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(280, Math.floor(rect.width));
+        const h = Math.max(220, Math.floor(rect.height));
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawBarMagnet(ctx, cx, cy, width, height, leftIsNorth, labelTag, angleRad = 0) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        if (angleRad !== 0) ctx.rotate(angleRad);
+        const halfW = width / 2;
+        const halfH = height / 2;
+
+        ctx.fillStyle = "rgba(15, 23, 42, 0.16)";
+        ctx.beginPath();
+        ctx.roundRect(-halfW + 3, -halfH + 5, width, height, 8);
+        ctx.fill();
+
+        ctx.fillStyle = leftIsNorth ? "#ef4444" : "#2563eb";
+        ctx.beginPath();
+        ctx.roundRect(-halfW, -halfH, halfW, height, [8, 0, 0, 8]);
+        ctx.fill();
+
+        ctx.fillStyle = leftIsNorth ? "#2563eb" : "#ef4444";
+        ctx.beginPath();
+        ctx.roundRect(0, -halfH, halfW, height, [0, 8, 8, 0]);
+        ctx.fill();
+
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-halfW, -halfH, width, height, 8);
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 20px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(leftIsNorth ? "N" : "S", -halfW / 2, 0);
+        ctx.fillText(leftIsNorth ? "S" : "N", halfW / 2, 0);
+
+        if (labelTag) {
+          ctx.fillStyle = "#1e293b";
+          ctx.font = "800 13px sans-serif";
+          ctx.fillText(labelTag, 0, halfH + 18);
+        }
+        ctx.restore();
+      }
+
+      function drawArrowHead(ctx, x, y, angle, color, size = 7) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(size, 0);
+        ctx.lineTo(-size * 0.8, -size * 0.65);
+        ctx.lineTo(-size * 0.8, size * 0.65);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function getPointerPos(canvas, evt) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      /* MODULE 1 */
+      const fieldState = {
+        leftIsNorth: true,
+        showLines: true,
+        nailXRatio: 0.13,
+        nailYRatio: 0.25,
+        dragging: false,
+        wasInside: false,
+        filings: []
+      };
+
+      function generateNaturalSprinkledFilings() {
+        fieldState.filings = [];
+        for (let i = 0; i < 850; i++) {
+          const ringShells = [-122, -92, -64, -38, 38, 64, 92, 122];
+          const baseRing = ringShells[Math.floor(Math.random() * ringShells.length)];
+          const radialSpread = (Math.random() - 0.5) * 20;
+          let t = Math.random();
+          if (Math.random() < 0.35) {
+            t = Math.random() < 0.5 ? Math.random() * 0.22 : 1 - Math.random() * 0.22;
+          }
+          fieldState.filings.push({
+            t: Math.max(0.02, Math.min(0.98, t)),
+            offsetY: baseRing + radialSpread,
+            len: 2.5 + Math.random() * 3.5,
+            thickness: 1.1 + Math.random() * 1.1,
+            alpha: 0.55 + Math.random() * 0.4,
+            angleJitter: (Math.random() - 0.5) * 0.24
+          });
+        }
+      }
+
+      function evalCubicBezier(t, p0, p1, p2, p3) {
+        const mt = 1 - t;
+        const mt2 = mt * mt;
+        const t2 = t * t;
+        const x = mt2 * mt * p0.x + 3 * mt2 * t * p1.x + 3 * mt * t2 * p2.x + t2 * t * p3.x;
+        const y = mt2 * mt * p0.y + 3 * mt2 * t * p1.y + 3 * mt * t2 * p2.y + t2 * t * p3.y;
+
+        const dx = 3 * mt2 * (p1.x - p0.x) + 6 * mt * t * (p2.x - p1.x) + 3 * t2 * (p3.x - p2.x);
+        const dy = 3 * mt2 * (p1.y - p0.y) + 6 * mt * t * (p2.y - p1.y) + 3 * t2 * (p3.y - p2.y);
+        return { x, y, angle: Math.atan2(dy, dx) };
+      }
+
+      function drawIronNail(ctx, x, y, angle, isAttracted) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+
+        if (isAttracted) {
+          ctx.shadowColor = "rgba(245, 158, 11, 0.85)";
+          ctx.shadowBlur = 12;
+        }
+
+        ctx.fillStyle = "#475569";
+        ctx.fillRect(-24, -8, 6, 16);
+
+        const grad = ctx.createLinearGradient(0, -4, 0, 4);
+        grad.addColorStop(0, "#94a3b8");
+        grad.addColorStop(0.5, "#e2e8f0");
+        grad.addColorStop(1, "#475569");
+        ctx.fillStyle = grad;
+        ctx.fillRect(-18, -3.5, 34, 7);
+
+        ctx.fillStyle = "#334155";
+        ctx.beginPath();
+        ctx.moveTo(16, -3.5);
+        ctx.lineTo(26, 0);
+        ctx.lineTo(16, 3.5);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function renderFieldCanvas() {
+        const canvas = document.getElementById("canvas-field");
+        if (!canvas) return;
+        const { ctx, w, h } = setupCanvasResolution(canvas);
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < w; gx += 32) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+        }
+        for (let gy = 0; gy < h; gy += 32) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+        }
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const magW = Math.min(180, w * 0.32);
+        const magH = 50;
+        const fieldRadius = Math.min(w * 0.34, h * 0.44);
+
+        const fieldGrad = ctx.createRadialGradient(cx, cy, magW * 0.3, cx, cy, fieldRadius);
+        fieldGrad.addColorStop(0, "rgba(99, 102, 241, 0.14)");
+        fieldGrad.addColorStop(0.75, "rgba(56, 189, 248, 0.07)");
+        fieldGrad.addColorStop(1, "rgba(56, 189, 248, 0.01)");
+        ctx.fillStyle = fieldGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, fieldRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#0284c7";
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([8, 6]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, fieldRadius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = "#0369a1";
+        ctx.font = "800 13px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("⭕ காந்தப்புல எல்லை", cx, cy - fieldRadius - 10);
+
+        const nOuterX = fieldState.leftIsNorth ? cx - magW / 2 : cx + magW / 2;
+        const sOuterX = fieldState.leftIsNorth ? cx + magW / 2 : cx - magW / 2;
+        const dir = fieldState.leftIsNorth ? 1 : -1;
+
+        if (fieldState.showLines) {
+          const spreads = [-122, -92, -64, -38, 38, 64, 92, 122];
+          spreads.forEach(offsetY => {
+            ctx.strokeStyle = "rgba(79, 70, 229, 0.42)";
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(nOuterX, cy);
+            ctx.bezierCurveTo(
+              nOuterX - dir * 35, cy + offsetY * 1.45,
+              sOuterX + dir * 35, cy + offsetY * 1.45,
+              sOuterX, cy
+            );
+            ctx.stroke();
+
+            const ptApex = evalCubicBezier(
+              0.5,
+              { x: nOuterX, y: cy },
+              { x: nOuterX - dir * 35, y: cy + offsetY * 1.45 },
+              { x: sOuterX + dir * 35, y: cy + offsetY * 1.45 },
+              { x: sOuterX, y: cy }
+            );
+            drawArrowHead(ctx, ptApex.x, ptApex.y, ptApex.angle, "#4338ca", 6.5);
+          });
+        }
+
+        if (fieldState.filings.length > 0) {
+          fieldState.filings.forEach(f => {
+            const p0 = { x: nOuterX, y: cy };
+            const p1 = { x: nOuterX - dir * 35, y: cy + f.offsetY * 1.45 };
+            const p2 = { x: sOuterX + dir * 35, y: cy + f.offsetY * 1.45 };
+            const p3 = { x: sOuterX, y: cy };
+
+            const pt = evalCubicBezier(f.t, p0, p1, p2, p3);
+            if (Math.abs(pt.x - cx) < magW / 2 + 4 && Math.abs(pt.y - cy) < magH / 2 + 4) return;
+
+            ctx.save();
+            ctx.translate(pt.x, pt.y);
+            ctx.rotate(pt.angle + f.angleJitter);
+            ctx.strokeStyle = `rgba(30, 41, 59, ${f.alpha})`;
+            ctx.lineWidth = f.thickness;
+            ctx.beginPath();
+            ctx.moveTo(-f.len / 2, 0);
+            ctx.lineTo(f.len / 2, 0);
+            ctx.stroke();
+            ctx.restore();
+          });
+        }
+
+        drawBarMagnet(ctx, cx, cy, magW, magH, fieldState.leftIsNorth, "சட்டக் காந்தம்");
+
+        let nailX = fieldState.nailXRatio * w;
+        let nailY = fieldState.nailYRatio * h;
+        const distFromCenter = Math.hypot(nailX - cx, nailY - cy);
+        const isInsideField = distFromCenter <= fieldRadius;
+
+        if (isInsideField) {
+          if (!fieldState.wasInside) {
+            fieldState.wasInside = true;
+            playSound("attract");
+          }
+          const leftPoleX = cx - magW / 2 - 24;
+          const rightPoleX = cx + magW / 2 + 24;
+          const targetX = nailX <= cx ? leftPoleX : rightPoleX;
+          const targetY = cy;
+
+          if (!fieldState.dragging) {
+            nailX += (targetX - nailX) * 0.16;
+            nailY += (targetY - nailY) * 0.16;
+            fieldState.nailXRatio = nailX / w;
+            fieldState.nailYRatio = nailY / h;
+          }
+
+          const poleEdgeX = nailX <= cx ? cx - magW / 2 : cx + magW / 2;
+          ctx.strokeStyle = "#f59e0b";
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(poleEdgeX, cy);
+          ctx.lineTo(nailX, nailY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        } else {
+          fieldState.wasInside = false;
+        }
+
+        const nailAngle = isInsideField ? (nailX <= cx ? 0 : Math.PI) : -0.35;
+        drawIronNail(ctx, nailX, nailY, nailAngle, isInsideField);
+
+        ctx.fillStyle = isInsideField ? "#b45309" : "#0f172a";
+        ctx.font = "800 12px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("🔩 இரும்பு ஆணி (இழுக்கவும்)", nailX, nailY - 22);
+      }
+
+      /* MODULE 2 */
+      const polesState = {
+        mag1LeftIsNorth: true,
+        mag2LeftIsNorth: true,
+        mag1XRatio: 0.24,
+        mag2XRatio: 0.74,
+        draggingWhich: null,
+        lastSoundTime: 0
+      };
+
+      function drawOuterPoleToPoleLines(ctx, cx, cy, magW, leftIsNorth) {
+        const nOuterX = leftIsNorth ? cx - magW / 2 : cx + magW / 2;
+        const sOuterX = leftIsNorth ? cx + magW / 2 : cx - magW / 2;
+        const dir = leftIsNorth ? 1 : -1;
+
+        [-76, -46, 46, 76].forEach(offsetY => {
+          ctx.strokeStyle = "rgba(79, 70, 229, 0.55)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(nOuterX, cy);
+          ctx.bezierCurveTo(
+            nOuterX - dir * 24, cy + offsetY * 1.42,
+            sOuterX + dir * 24, cy + offsetY * 1.42,
+            sOuterX, cy
+          );
+          ctx.stroke();
+
+          const apex = evalCubicBezier(
+            0.5,
+            { x: nOuterX, y: cy },
+            { x: nOuterX - dir * 24, y: cy + offsetY * 1.42 },
+            { x: sOuterX + dir * 24, y: cy + offsetY * 1.42 },
+            { x: sOuterX, y: cy }
+          );
+          drawArrowHead(ctx, apex.x, apex.y, apex.angle, "#4338ca", 6.5);
+        });
+      }
+
+      function drawInterMagnetFieldLines(ctx, m1X, m2X, cy, magW, m1LeftIsNorth, m2LeftIsNorth) {
+        const m1RightX = m1X + magW / 2;
+        const m2LeftX = m2X - magW / 2;
+        if (m2LeftX <= m1RightX + 4) return;
+
+        const m1RightPole = m1LeftIsNorth ? "S" : "N";
+        const m2LeftPole = m2LeftIsNorth ? "N" : "S";
+        const isAttract = m1RightPole !== m2LeftPole;
+
+        if (isAttract) {
+          const fromLeftToRight = m1RightPole === "N";
+          [-16, 0, 16].forEach(oy => {
+            ctx.strokeStyle = "#16a34a";
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(m1RightX, cy + oy);
+            ctx.lineTo(m2LeftX, cy + oy);
+            ctx.stroke();
+
+            const midX = (m1RightX + m2LeftX) / 2;
+            drawArrowHead(ctx, midX, cy + oy, fromLeftToRight ? 0 : Math.PI, "#15803d", 6.5);
+          });
+        } else {
+          const midX = (m1RightX + m2LeftX) / 2;
+          const outDir1 = m1RightPole === "N" ? 0 : Math.PI;
+          const outDir2 = m2LeftPole === "N" ? Math.PI : 0;
+
+          [-16, 16].forEach(oy => {
+            ctx.strokeStyle = "#ef4444";
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(m1RightX, cy + oy);
+            ctx.quadraticCurveTo(midX - 4, cy + oy * 2.2, midX - 10, cy + oy * 3.2);
+            ctx.stroke();
+            drawArrowHead(ctx, (m1RightX + midX - 6) / 2, cy + oy * 1.4, outDir1, "#dc2626", 5.5);
+
+            ctx.beginPath();
+            ctx.moveTo(m2LeftX, cy + oy);
+            ctx.quadraticCurveTo(midX + 4, cy + oy * 2.2, midX + 10, cy + oy * 3.2);
+            ctx.stroke();
+            drawArrowHead(ctx, (m2LeftX + midX + 6) / 2, cy + oy * 1.4, outDir2, "#dc2626", 5.5);
+          });
+        }
+      }
+
+      function renderPolesCanvas() {
+        const canvas = document.getElementById("canvas-poles");
+        if (!canvas) return;
+        const { ctx, w, h } = setupCanvasResolution(canvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const cy = h * 0.50;
+        const magW = Math.min(165, w * 0.27);
+        const magH = 54;
+
+        let m1X = polesState.mag1XRatio * w;
+        let m2X = polesState.mag2XRatio * w;
+
+        const m1Inner = polesState.mag1LeftIsNorth ? "S" : "N";
+        const m2Inner = polesState.mag2LeftIsNorth ? "N" : "S";
+        const isAttract = m1Inner !== m2Inner;
+
+        const touchDist = magW + 4;
+        const triggerDist = magW * 2.15;
+        const dist = m2X - m1X;
+
+        if (dist < triggerDist) {
+          const now = Date.now();
+          if (now - polesState.lastSoundTime > 900 && polesState.draggingWhich) {
+            playSound(isAttract ? "attract" : "repel");
+            polesState.lastSoundTime = now;
+          }
+
+          if (isAttract) {
+            if (m2X > m1X + touchDist) {
+              if (polesState.draggingWhich === "mag2") {
+                m1X = Math.min(m2X - touchDist, m1X + 5.5);
+                polesState.mag1XRatio = m1X / w;
+              } else {
+                m2X = Math.max(m1X + touchDist, m2X - 5.5);
+                polesState.mag2XRatio = m2X / w;
+              }
+            }
+          } else {
+            const minLeft = magW / 2 + 18;
+            const maxRight = w - magW / 2 - 18;
+
+            if (polesState.draggingWhich === "mag2") {
+              if (m1X > m2X - triggerDist && m1X > minLeft) {
+                m1X = Math.max(minLeft, m1X - 7.5);
+                polesState.mag1XRatio = m1X / w;
+              }
+              if (m2X < m1X + magW * 1.25) {
+                m2X = m1X + magW * 1.25;
+                polesState.mag2XRatio = m2X / w;
+              }
+            } else {
+              if (m2X < m1X + triggerDist && m2X < maxRight) {
+                m2X = Math.min(maxRight, m2X + 7.5);
+                polesState.mag2XRatio = m2X / w;
+              }
+              if (m1X > m2X - magW * 1.25) {
+                m1X = m2X - magW * 1.25;
+                polesState.mag1XRatio = m1X / w;
+              }
+            }
+          }
+        }
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillRect(20, cy + magH / 2 + 12, w - 40, 12);
+
+        drawBarMagnet(ctx, m1X, cy, magW, magH, polesState.mag1LeftIsNorth, "1. முதல் காந்தம் (இழுக்கலாம்)");
+        drawBarMagnet(ctx, m2X, cy, magW, magH, polesState.mag2LeftIsNorth, "2. இரண்டாம் காந்தம் (இழுக்கலாம்)");
+
+        drawOuterPoleToPoleLines(ctx, m1X, cy, magW, polesState.mag1LeftIsNorth);
+        drawOuterPoleToPoleLines(ctx, m2X, cy, magW, polesState.mag2LeftIsNorth);
+
+        drawInterMagnetFieldLines(ctx, m1X, m2X, cy, magW, polesState.mag1LeftIsNorth, polesState.mag2LeftIsNorth);
+      }
+
+      /* MODULE 3 */
+      const earthState = {
+        magnetAngle: 0,
+        angularVelocity: 0,
+        dragging: false
+      };
+
+      function renderEarthCanvas() {
+        const canvas = document.getElementById("canvas-earth");
+        if (!canvas) return;
+        const { ctx, w, h } = setupCanvasResolution(canvas);
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = "rgba(255,255,255,0.45)";
+        for (let i = 0; i < 36; i++) {
+          ctx.fillRect((i * 97) % w, (i * 53) % h, 2, 2);
+        }
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const radius = Math.min(w, h) * 0.31;
+
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+        ctx.lineWidth = 2;
+        [1.45, 1.85].forEach(mult => {
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, radius * mult, radius * 1.12, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+
+        const grad = ctx.createRadialGradient(cx - radius * 0.3, cy - radius * 0.3, 10, cx, cy, radius);
+        grad.addColorStop(0, "#38bdf8");
+        grad.addColorStop(0.65, "#0284c7");
+        grad.addColorStop(1, "#1e3a8a");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(34, 197, 94, 0.65)";
+        ctx.beginPath();
+        ctx.arc(cx - radius * 0.35, cy - radius * 0.18, radius * 0.32, 0, Math.PI * 2);
+        ctx.arc(cx + radius * 0.38, cy + radius * 0.2, radius * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#ef4444";
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2.5;
+        ctx.font = "900 30px sans-serif";
+        ctx.textAlign = "center";
+        ctx.strokeText("N", cx, 28);
+        ctx.fillText("N", cx, 28);
+
+        ctx.fillStyle = "#fde047";
+        ctx.font = "800 12px sans-serif";
+        ctx.fillText("(புவியின் வட துருவம் - North)", cx + 115, 24);
+
+        ctx.fillStyle = "#1d4ed8";
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(cx - 56, cy - radius - 16, 112, 26, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 13px sans-serif";
+        ctx.fillText("புவி தென் (Sm)", cx, cy - radius + 1);
+
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath();
+        ctx.roundRect(cx - 56, cy + radius - 10, 112, 26, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText("புவி வட (Nm)", cx, cy + radius + 7);
+
+        ctx.fillStyle = "#3b82f6";
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2.5;
+        ctx.font = "900 30px sans-serif";
+        ctx.strokeText("S", cx, h - 8);
+        ctx.fillText("S", cx, h - 8);
+
+        ctx.fillStyle = "#fde047";
+        ctx.font = "800 12px sans-serif";
+        ctx.fillText("(புவியின் தென் துருவம் - South)", cx + 118, h - 12);
+
+        if (!earthState.dragging) {
+          let effectiveAngle = earthState.magnetAngle;
+          if (Math.abs(Math.sin(effectiveAngle)) < 0.02 && Math.cos(effectiveAngle) < 0) {
+            effectiveAngle += 0.08;
+          }
+          const torque = -0.065 * Math.sin(effectiveAngle);
+          earthState.angularVelocity = (earthState.angularVelocity + torque) * 0.91;
+          earthState.magnetAngle += earthState.angularVelocity;
+
+          if (Math.abs(earthState.magnetAngle) < 0.01 && Math.abs(earthState.angularVelocity) < 0.005) {
+            earthState.magnetAngle = 0;
+            earthState.angularVelocity = 0;
+          }
+        }
+
+        const magLen = radius * 1.18;
+        const magThick = 42;
+        const cosA = Math.cos(earthState.magnetAngle);
+        const sinA = Math.sin(earthState.magnetAngle);
+
+        const nTipX = cx + sinA * (magLen / 2);
+        const nTipY = cy - cosA * (magLen / 2);
+        const sTipX = cx - sinA * (magLen / 2);
+        const sTipY = cy + cosA * (magLen / 2);
+
+        const topSmY = cy - radius + 10;
+        const botNmY = cy + radius - 10;
+
+        if (cosA >= 0.15) {
+          ctx.strokeStyle = "#4ade80";
+          ctx.lineWidth = 2.6;
+          ctx.setLineDash([5, 4]);
+
+          ctx.beginPath();
+          ctx.moveTo(nTipX, nTipY);
+          ctx.lineTo(cx, topSmY);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(sTipX, sTipY);
+          ctx.lineTo(cx, botNmY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          const topAngle = Math.atan2(topSmY - nTipY, cx - nTipX);
+          drawArrowHead(ctx, (nTipX + cx) / 2, (nTipY + topSmY) / 2, topAngle, "#4ade80", 7.5);
+
+          const botAngle = Math.atan2(botNmY - sTipY, cx - sTipX);
+          drawArrowHead(ctx, (sTipX + cx) / 2, (sTipY + botNmY) / 2, botAngle, "#4ade80", 7.5);
+
+          ctx.fillStyle = "#86efac";
+          ctx.font = "900 12px sans-serif";
+          ctx.fillText("⬅️ ஈர்ப்பு விசை (N – Sm)", cx + 92, (nTipY + topSmY) / 2);
+        } else {
+          ctx.strokeStyle = "#f87171";
+          ctx.lineWidth = 2.8;
+
+          const repAngleTop = Math.atan2(sTipY - topSmY, sTipX - cx) + 0.45;
+          ctx.beginPath();
+          ctx.moveTo(cx, topSmY);
+          ctx.quadraticCurveTo(cx + 35, (topSmY + sTipY) / 2, sTipX + 18, sTipY);
+          ctx.stroke();
+          drawArrowHead(ctx, sTipX + 18, sTipY, repAngleTop, "#ef4444", 8);
+
+          const repAngleBot = Math.atan2(nTipY - botNmY, nTipX - cx) + 0.45;
+          ctx.beginPath();
+          ctx.moveTo(cx, botNmY);
+          ctx.quadraticCurveTo(cx - 35, (botNmY + nTipY) / 2, nTipX - 18, nTipY);
+          ctx.stroke();
+          drawArrowHead(ctx, nTipX - 18, nTipY, repAngleBot, "#ef4444", 8);
+
+          ctx.fillStyle = "#fca5a5";
+          ctx.font = "900 12px sans-serif";
+          ctx.fillText("⚡ விலக்கு விசை (S – Sm)", cx + 95, (topSmY + sTipY) / 2);
+        }
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(earthState.magnetAngle);
+
+        ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+        ctx.beginPath();
+        ctx.roundRect(-magThick / 2 + 4, -magLen / 2 + 4, magThick, magLen, 10);
+        ctx.fill();
+
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.roundRect(-magThick / 2, -magLen / 2, magThick, magLen / 2, [10, 10, 0, 0]);
+        ctx.fill();
+
+        ctx.fillStyle = "#2563eb";
+        ctx.beginPath();
+        ctx.roundRect(-magThick / 2, 0, magThick, magLen / 2, [0, 0, 10, 10]);
+        ctx.fill();
+
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(-magThick / 2, -magLen / 2, magThick, magLen, 10);
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 22px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("N", 0, -magLen / 4);
+        ctx.fillText("S", 0, magLen / 4);
+
+        ctx.fillStyle = "#fbbf24";
+        ctx.beginPath();
+        ctx.arc(0, 0, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      /* MODULE 4 */
+      const maglevState = {
+        levitating: false,
+        liftHeight: 0,
+        speed: 0,
+        trackOffset: 0
+      };
+
+      function updateMaglevBanner() {
+        const levBtn = document.getElementById("btn-toggle-levitate");
+        const levLbl = document.getElementById("lbl-levitate");
+
+        if (maglevState.levitating) {
+          levBtn.textContent = "⬇️ காந்த விலக்கலை நிறுத்து";
+          levBtn.className = "btn btn-teal";
+          levLbl.textContent = "இயங்குகிறது (மிதக்கிறது)";
+          levLbl.style.color = "#0d9488";
+        } else {
+          levBtn.textContent = "🧲 காந்த விலக்கலை இயக்கு (மேலே மிதக்க வை)";
+          levBtn.className = "btn btn-red";
+          levLbl.textContent = "நிறுத்தம்";
+          levLbl.style.color = "#ef4444";
+        }
+
+        document.getElementById("lbl-speed").textContent = `${maglevState.speed} கி.மீ./மணி`;
+      }
+
+      function renderMaglevCanvas() {
+        const canvas = document.getElementById("canvas-maglev");
+        if (!canvas) return;
+        const { ctx, w, h } = setupCanvasResolution(canvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, "#dbeafe");
+        sky.addColorStop(1, "#f8fafc");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        const targetLift = maglevState.levitating ? 22 : 0;
+        maglevState.liftHeight += (targetLift - maglevState.liftHeight) * 0.14;
+
+        if (maglevState.speed > 0) {
+          maglevState.trackOffset = (maglevState.trackOffset + maglevState.speed * 0.045) % 80;
+        }
+
+        const trackY = h * 0.72;
+
+        ctx.fillStyle = "#94a3b8";
+        for (let px = -80; px < w + 80; px += 160) {
+          const drawX = px - maglevState.trackOffset * 2;
+          ctx.fillRect(drawX, trackY + 24, 18, h - trackY);
+        }
+
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(0, trackY, w, 26);
+
+        const phase = Math.floor(maglevState.trackOffset / 40) % 2 === 0;
+        for (let mx = -80; mx < w + 80; mx += 40) {
+          const drawX = mx - maglevState.trackOffset;
+          const idx = Math.floor((mx + 80) / 40);
+          const isN = maglevState.levitating ? ((idx % 2 === 0) === phase) : false;
+          ctx.fillStyle = maglevState.levitating ? (isN ? "#ef4444" : "#2563eb") : "#64748b";
+          ctx.fillRect(drawX + 2, trackY + 3, 34, 16);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 11px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(maglevState.levitating ? (isN ? "N" : "S") : "•", drawX + 19, trackY + 15);
+        }
+
+        const trainW = Math.min(340, w * 0.62);
+        const trainH = 66;
+        const trainX = (w - trainW) / 2;
+        const trainY = trackY - trainH - maglevState.liftHeight;
+
+        if (maglevState.liftHeight > 2) {
+          ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
+          ctx.fillRect(trainX + 16, trainY + trainH, trainW - 32, maglevState.liftHeight);
+          ctx.fillStyle = "#0284c7";
+          ctx.font = "800 12px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("⬆️ காந்த விலக்கு விசை (உராய்வின்றி மிதக்கிறது) ⬆️", w / 2, trackY - 5);
+        }
+
+        ctx.save();
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#1e1b4b";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(trainX, trainY + trainH);
+        ctx.lineTo(trainX, trainY + 16);
+        ctx.quadraticCurveTo(trainX, trainY, trainX + 20, trainY);
+        ctx.lineTo(trainX + trainW - 55, trainY);
+        ctx.quadraticCurveTo(trainX + trainW, trainY + 10, trainX + trainW + 18, trainY + trainH);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#1d4ed8";
+        ctx.fillRect(trainX + 6, trainY + 34, trainW - 14, 12);
+
+        ctx.fillStyle = "#38bdf8";
+        for (let wx = trainX + 24; wx < trainX + trainW - 75; wx += 42) {
+          ctx.beginPath();
+          ctx.roundRect(wx, trainY + 12, 28, 16, 4);
+          ctx.fill();
+        }
+
+        for (let bx = trainX + 20; bx < trainX + trainW - 35; bx += 44) {
+          ctx.fillStyle = maglevState.levitating ? "#ef4444" : "#475569";
+          ctx.fillRect(bx, trainY + trainH - 12, 32, 12);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 10px sans-serif";
+          ctx.fillText("N", bx + 16, trainY + trainH - 3);
+        }
+
+        ctx.fillStyle = "#1e1b4b";
+        ctx.font = "900 13px sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("MAGLEV - மின்காந்த ரயில்", trainX + 18, trainY + 58);
+        ctx.restore();
+      }
+
+      /* 30-QUESTION BANK */
+      const questionBank30 = [
+        {
+          topic: "இயற்கை & செயற்கைக் காந்தங்கள்",
+          q: "1. இயற்கையில் கிடைக்கும் வலிமையான காந்தக் கல் எது?",
+          opts: ["மேக்னடைட் (Magnetite)", "ஹேமடைட்", "பாக்சைட்", "கலீனா"],
+          ans: 0,
+          reason: "மேக்னடைட் என்பது இயற்கையில் கிடைக்கும் ஒரு இரும்புத் தாது ஆகும்; இதுவே இயற்கையில் கிடைக்கும் வலிமையான காந்தம் ஆகும்."
+        },
+        {
+          topic: "காந்தப் பொருள்கள்",
+          q: "2. கீழ்க்கண்டவற்றுள் காந்தத்தால் கவரப்படும் (காந்தப் பொருள்) எது?",
+          opts: ["இரும்பு மற்றும் நிக்கல்", "மரக்கட்டை மற்றும் நெகிழி", "கண்ணாடி மற்றும் ரப்பர்", "தாமிரம் மற்றும் அலுமினியம்"],
+          ans: 0,
+          reason: "இரும்பு, கோபால்ட் மற்றும் நிக்கல் ஆகியவை காந்தத்தால் கவரப்படும் காந்தப் பொருள்கள் ஆகும்."
+        },
+        {
+          topic: "காந்தமல்லாத பொருள்கள்",
+          q: "3. காந்தத்தால் கவரப்படாத பொருள்களுக்கு என்ன பெயர்?",
+          opts: ["காந்தமல்லாத பொருள்கள்", "நிலைக்காந்தங்கள்", "மின்காந்தங்கள்", "ஃபெர்ரோ காந்தங்கள்"],
+          ans: 0,
+          reason: "காகிதம், நெகிழி, கண்ணாடி மற்றும் மரம் போன்ற காந்தத்தால் கவரப்படாத பொருள்கள் காந்தமல்லாத பொருள்கள் எனப்படும்."
+        },
+        {
+          topic: "காந்தப் பொருள்களின் வகைகள்",
+          q: "4. தாமிரம், பிஸ்மத் மற்றும் பாதரசம் ஆகியவை எவ்வகை காந்தப் பொருள்கள்?",
+          opts: ["டயா காந்தப் பொருள்கள்", "பாரா காந்தப் பொருள்கள்", "ஃபெர்ரோ காந்தப் பொருள்கள்", "செயற்கைக் காந்தங்கள்"],
+          ans: 0,
+          reason: "சீரான காந்தப்புலத்தில் தொங்கவிடப்படும்போது காந்தப்புலத்திற்குச் செங்குத்தாக நிற்கும் தாமிரம், பிஸ்மத், பாதரசம் ஆகியவை டயா காந்தப் பொருள்கள் ஆகும்."
+        },
+        {
+          topic: "காந்தப் பொருள்களின் வகைகள்",
+          q: "5. அலுமினியம், பிளாட்டினம் மற்றும் குரோமியம் ஆகியவை எவ்வகை காந்தப் பொருள்கள்?",
+          opts: ["பாரா காந்தப் பொருள்கள்", "டயா காந்தப் பொருள்கள்", "ஃபெர்ரோ காந்தப் பொருள்கள்", "இயற்கைக் காந்தங்கள்"],
+          ans: 0,
+          reason: "காந்தப்புலத்தின் திசையிலேயே மெதுவாக ஈர்க்கப்படும் அலுமினியம், பிளாட்டினம், குரோமியம் ஆகியவை பாரா காந்தப் பொருள்கள் ஆகும்."
+        },
+        {
+          topic: "காந்தப் பொருள்களின் வகைகள்",
+          q: "6. இரும்பு, கோபால்ட் மற்றும் நிக்கல் ஆகியவை எவ்வகை காந்தப் பொருள்கள்?",
+          opts: ["ஃபெர்ரோ காந்தப் பொருள்கள்", "டயா காந்தப் பொருள்கள்", "பாரா காந்தப் பொருள்கள்", "காந்தமல்லாத பொருள்கள்"],
+          ans: 0,
+          reason: "காந்தப்புலத்தால் மிக வலிமையாகக் கவரப்படும் இரும்பு, கோபால்ட் மற்றும் நிக்கல் ஆகியவை ஃபெர்ரோ காந்தப் பொருள்கள் எனப்படும்."
+        },
+        {
+          topic: "காந்தத்தின் பண்புகள்",
+          q: "7. ஒரு சட்டக் காந்தத்தின் ஈர்ப்பு விசை எந்தப் பகுதியில் மிக அதிகமாக இருக்கும்?",
+          opts: ["இரு முனைகளில் (துருவங்களில்)", "மையப் பகுதியில்", "மேற்பரப்பில் மட்டும்", "அனைத்து இடங்களிலும் சமம்"],
+          ans: 0,
+          reason: "காந்தத்தின் இரு முனைகளிலும் (வடமுனை மற்றும் தென்முனை) காந்த விசைக்கோடுகள் நெருக்கமாக இருப்பதால் அங்கு ஈர்ப்பு விசை மிக அதிகமாக இருக்கும்."
+        },
+        {
+          topic: "காந்தத் துருவங்கள்",
+          q: "8. ஒரு சட்டக் காந்தத்தை இரண்டு துண்டுகளாக உடைத்தால் என்ன நிகழும்?",
+          opts: ["ஒவ்வொரு துண்டும் தனித்தனி வட, தென் முனைகளைப் பெறும்", "வடமுனை மட்டும் தனியாகப் பிரியும்", "காந்தத் தன்மை முற்றிலும் அழியும்", "தென்முனை மட்டும் தனியாகப் பிரியும்"],
+          ans: 0,
+          reason: "காந்தத் துருவங்களைத் தனித்தனியாகப் பிரிக்க முடியாது; காந்தத்தை எத்தனை துண்டுகளாக உடைத்தாலும் ஒவ்வொரு துண்டும் புதிய வடமுனை மற்றும் தென்முனையைப் பெறும்."
+        },
+        {
+          topic: "திசைகாட்டும் பண்பு",
+          q: "9. தடையின்றித் தொங்கவிடப்பட்ட காந்தம் எப்போதும் எந்தத் திசையில் ஓய்வு நிலைக்கு வரும்?",
+          opts: ["வடக்கு - தெற்கு திசையில்", "கிழக்கு - மேற்கு திசையில்", "வடகிழக்கு - தென்மேற்கு", "தென்கிழக்கு - வடமேற்கு"],
+          ans: 0,
+          reason: "புவி ஒரு மாபெரும் காந்தமாகச் செயல்படுவதால், தடையின்றித் தொங்கவிடப்பட்ட காந்தம் எப்போதும் புவியின் வடக்கு - தெற்கு திசையில் நிற்கும்."
+        },
+        {
+          topic: "கவரும் & விலக்கும் பண்பு",
+          q: "10. காந்தத்தின் ஒத்த துருவங்கள் (N – N அல்லது S – S) அருகருகே வரும்போது என்ன செய்யும்?",
+          opts: ["ஒன்றையொன்று விலக்கும்", "ஒன்றையொன்று கவரும்", "ஒட்டிக்கொள்ளும்", "எந்த மாற்றமும் இல்லை"],
+          ans: 0,
+          reason: "ஒத்த துருவங்களிலிருந்து வெளிவரும் காந்த விசைக்கோடுகள் ஒன்றையொன்று வெட்டிக்கொள்ளாமல் விலகிச் செல்வதால் ஒத்த துருவங்கள் விலக்குகின்றன."
+        },
+        {
+          topic: "கவரும் & விலக்கும் பண்பு",
+          q: "11. காந்தத்தின் எதிர்த் துருவங்கள் (N – S) அருகருகே வரும்போது என்ன செய்யும்?",
+          opts: ["ஒன்றையொன்று ஈர்க்கும் (கவரும்)", "ஒன்றையொன்று விலக்கும்", "சுழன்று ஓடும்", "காந்தத் தன்மை குறையும்"],
+          ans: 0,
+          reason: "வடமுனையிலிருந்து செல்லும் காந்த விசைக்கோடுகள் தென்முனையை நோக்கி ஈர்க்கப்படுவதால் எதிர்த் துருவங்கள் ஒன்றையொன்று ஈர்க்கின்றன."
+        },
+        {
+          topic: "காந்தப்புலம்",
+          q: "12. காந்தப்புலத்தின் SI அலகு என்ன?",
+          opts: ["டெஸ்லா (Tesla)", "நியூட்டன் (Newton)", "ஆம்பியர் (Ampere)", "வோல்ட் (Volt)"],
+          ans: 0,
+          reason: "காந்தப்புலத்தின் வலிமையை அளவிடப் பயன்படும் SI அலகு டெஸ்லா (Tesla) ஆகும். 1 டெஸ்லா என்பது 10,000 காஸ் (Gauss) ஆகும்."
+        },
+        {
+          topic: "காந்த விசைக்கோடுகள்",
+          q: "13. காந்த விசைக்கோடுகள் காந்தத்திற்கு வெளியே எந்தத் திசையில் செல்லும்?",
+          opts: ["வடமுனையிலிருந்து தென்முனை நோக்கி", "தென்முனையிலிருந்து வடமுனை நோக்கி", "மையத்திலிருந்து வெளியே", "மேலிருந்து கீழாக"],
+          ans: 0,
+          reason: "காந்தத்திற்கு வெளியே காந்த விசைக்கோடுகள் எப்போதும் வடமுனையிலிருந்து (N) தொடங்கி தென்முனையை (S) நோக்கிச் செல்லும்."
+        },
+        {
+          topic: "காந்த விசைக்கோடுகள்",
+          q: "14. காந்த விசைக்கோடுகள் காந்தத்திற்கு உள்ளே எந்தத் திசையில் செல்லும்?",
+          opts: ["தென்முனையிலிருந்து வடமுனை நோக்கி", "வடமுனையிலிருந்து தென்முனை நோக்கி", "செங்குத்தாகச் செல்லும்", "உள்ளே கோடுகள் இல்லை"],
+          ans: 0,
+          reason: "காந்த விசைக்கோடுகள் மூடிய வளைகோடுகளாக இருப்பதால் காந்தத்திற்கு உள்ளே தென்முனையிலிருந்து (S) வடமுனையை (N) நோக்கிச் செல்லும்."
+        },
+        {
+          topic: "காந்த விசைக்கோடுகள்",
+          q: "15. காந்த விசைக்கோடுகள் குறித்த சரியான கூற்று எது?",
+          opts: ["ஒன்றையொன்று வெட்டிக்கொள்ளாது", "மையத்தில் ஒன்றையொன்று வெட்டும்", "நேர்க்கோட்டில் மட்டும் செல்லும்", "தென்முனையில் தொடங்கும்"],
+          ans: 0,
+          reason: "ஒரு புள்ளியில் காந்தப்புலத்திற்கு ஒரே ஒரு திசை மட்டுமே இருக்க முடியும் என்பதால் காந்த விசைக்கோடுகள் எப்போதும் ஒன்றையொன்று வெட்டிக்கொள்ளாது."
+        },
+        {
+          topic: "செயற்கைக் காந்தங்கள்",
+          q: "16. மனிதனால் உருவாக்கப்படும் செயற்கைக் காந்தங்களின் வடிவங்கள் யாவை?",
+          opts: ["சட்டக் காந்தம், லாடக் காந்தம், காந்த ஊசி", "கல் மற்றும் மண்", "மரக்கட்டை மற்றும் காகிதம்", "நீர் மற்றும் காற்று"],
+          ans: 0,
+          reason: "சட்டக் காந்தம், லாடக் காந்தம் (U வடிவம்), வளையக் காந்தம் மற்றும் காந்த ஊசி ஆகியவை மனிதனால் உருவாக்கப்படும் செயற்கைக் காந்தங்கள் ஆகும்."
+        },
+        {
+          topic: "நிலைக்காந்தம் & தற்காலிகக் காந்தம்",
+          q: "17. நிலைக்காந்தங்கள் தயாரிக்கப் பயன்படும் உலோகக் கலவை எது?",
+          opts: ["அல்நிக்கோ (Alnico)", "பித்தளை", "வெண்கலம்", "சோல்டர்"],
+          ans: 0,
+          reason: "அலுமினியம், நிக்கல் மற்றும் கோபால்ட் சேர்ந்த அல்நிக்கோ (Alnico) கலவை வலிமையான நிலைக்காந்தங்கள் தயாரிக்கப் பயன்படுகிறது."
+        },
+        {
+          topic: "தற்காலிகக் காந்தம்",
+          q: "18. மின்காந்தங்கள் (தற்காலிகக் காந்தங்கள்) தயாரிக்கச் சிறந்த பொருள் எது?",
+          opts: ["தேனிரும்பு (Soft Iron)", "எஃகு (Steel)", "தாமிரம்", "நெகிழி"],
+          ans: 0,
+          reason: "தேனிரும்பு மின்சாரம் பாயும்போது விரைவாகக் காந்தமாகும்; மின்சாரம் நிறுத்தப்பட்டவுடன் விரைவாகக் காந்தத் தன்மையை இழக்கும்."
+        },
+        {
+          topic: "காந்தமாக்கும் முறைகள்",
+          q: "19. ஒரு இரும்புத் துண்டின் மீது சட்டக் காந்தத்தை ஒரே திசையில் மீண்டும் மீண்டும் தேய்த்துக் காந்தமாக்கும் முறை எது?",
+          opts: ["ஒற்றைத் தொடு முறை", "மின்காந்த முறை", "வெப்பப்படுத்தும் முறை", "சுத்தியலால் அடிக்கும் முறை"],
+          ans: 0,
+          reason: "காந்தத்தின் ஒரு முனையை இரும்புத் துண்டின் ஒரு முனையிலிருந்து மறுமுனை வரை ஒரே திசையில் தேய்த்துக் காந்தமாக்குவது ஒற்றைத் தொடு முறை எனப்படும்."
+        },
+        {
+          topic: "காந்தத் தன்மை இழத்தல்",
+          q: "20. ஒரு காந்தம் தன் காந்தத் தன்மையை எவ்வாறு இழக்கும்?",
+          opts: ["வெப்பப்படுத்துதல் மற்றும் சுத்தியலால் தட்டுதல்", "குளிர வைத்தல்", "மரப்பெட்டியில் வைத்தல்", "காகிதத்தில் சுற்றுதல்"],
+          ans: 0,
+          reason: "காந்தத்தை அதிக வெப்பப்படுத்துவதாலும், உயரத்திலிருந்து கீழே போடுவதாலும், சுத்தியலால் தட்டுவதாலும் உள்ளிருக்கும் அணுக் காந்தங்களின் ஒழுங்கு குலைந்து காந்தத் தன்மை நீங்கும்."
+        },
+        {
+          topic: "காந்தப் பாதுகாப்பான்",
+          q: "21. சட்டக் காந்தங்களின் காந்தத் தன்மை குறையாமல் பாதுகாக்க எதனைப் பயன்படுத்துகிறோம்?",
+          opts: ["தேனிரும்புத் துண்டுகள் (காந்தப் பாதுகாப்பான்கள்)", "மரத்துண்டுகள்", "நெகிழித் தாள்கள்", "கண்ணாடித் தகடுகள்"],
+          ans: 0,
+          reason: "இரு சட்டக் காந்தங்களின் எதிரெதிர் முனைகளுக்கு இடையே தேனிரும்புத் துண்டுகளை (Magnetic Keepers) வைப்பதன் மூலம் காந்தத் தன்மை பாதுகாக்கப்படுகிறது."
+        },
+        {
+          topic: "புவி ஒரு காந்தம்",
+          q: "22. புவியின் வட துருவத்தில் (Geographic North) புவிக் காந்தத்தின் எந்த துருவம் அமைந்துள்ளது?",
+          opts: ["புவிக் காந்தத் தென் துருவம் (Sm)", "புவிக் காந்த வட துருவம் (Nm)", "நடுநிலை மையம்", "துருவம் இல்லை"],
+          ans: 0,
+          reason: "புவியின் வட துருவத்தில் புவிக் காந்தத்தின் தென் துருவம் (Sm) உள்ளதால், காந்த ஊசியின் வடமுனை (N) புவியின் வடக்கு திசையை நோக்கி ஈர்க்கப்படுகிறது."
+        },
+        {
+          topic: "புவி ஒரு காந்தம்",
+          q: "23. புவியின் தென் துருவத்தில் (Geographic South) புவிக் காந்தத்தின் எந்த துருவம் அமைந்துள்ளது?",
+          opts: ["புவிக் காந்த வட துருவம் (Nm)", "புவிக் காந்தத் தென் துருவம் (Sm)", "கிழக்கு முனை", "மேற்கு முனை"],
+          ans: 0,
+          reason: "புவியின் தென் துருவத்தில் புவிக் காந்தத்தின் வட துருவம் (Nm) அமைந்துள்ளதால் காந்தத்தின் தென்முனை (S) தெற்கு திசையை நோக்கி ஈர்க்கப்படுகிறது."
+        },
+        {
+          topic: "காந்தப் பயன்கள்",
+          q: "24. கப்பல் மற்றும் விமானங்களில் திசையை அறியப் பயன்படும் கருவி எது?",
+          opts: ["காந்த ஊசிப் பெட்டி (Compass)", "வெப்பநிலைமானி", "பாரமானி", "அம்மீட்டர்"],
+          ans: 0,
+          reason: "காந்த ஊசிப் பெட்டி புவி காந்தப்புலத்தின் அடிப்படையில் செயல்பட்டு எப்போதும் வடக்கு - தெற்கு திசையைக் காட்டுகிறது."
+        },
+        {
+          topic: "மின்காந்த ரயில் (Maglev)",
+          q: "25. மேக்லெவ் (Maglev) மின்காந்த ரயில் தண்டவாளத்திற்கு மேலே மிதப்பதற்குக் காரணம் என்ன?",
+          opts: ["ஒத்த துருவங்கள் ஒன்றையொன்று விலக்குதல்", "சக்கரங்களின் உராய்வு", "நீராவி அழுத்தம்", "டீசல் இயந்திரம்"],
+          ans: 0,
+          reason: "மேக்லெவ் ரயிலுக்குச் சக்கரங்கள் கிடையாது; ஒத்த துருவங்கள் ஒன்றையொன்று விலக்குகின்றன என்ற காரணத்தால் தண்டவாளத்திற்கு மேலே மிதக்கிறது."
+        },
+        {
+          topic: "மின்காந்த ரயில் (Maglev)",
+          q: "26. மேக்லெவ் மின்காந்த ரயில் முன்னோக்கிச் செல்லக் காரணமான காந்தப் பண்புகள் யாவை?",
+          opts: ["வேறு துருவ ஈர்ப்பும், ஒத்த துருவ விலக்கலும்", "புவியீர்ப்பு விசை மட்டும்", "காற்றின் அழுத்தம் மட்டும்", "சக்கர சுழற்சி"],
+          ans: 0,
+          reason: "வேறு துருவங்கள் ஒன்றையொன்று ஈர்க்கும் பண்பாலும், ஒத்த துருவங்கள் ஒன்றையொன்று விலக்கும் பண்பாலும் (ஈர்க்கும் மற்றும் விலக்கும் திசையால்) ரயில் முன்னோக்கிச் செல்கிறது."
+        },
+        {
+          topic: "மின்காந்த ரயில் (Maglev)",
+          q: "27. மேக்லெவ் மின்காந்த ரயிலின் அதிகபட்ச வேகம் மற்றும் சிறப்பம்சம் என்ன?",
+          opts: ["மணிக்கு 500 கி.மீ. வேகம்; ஒலி மாசுபாடு கிடையாது", "மணிக்கு 60 கி.மீ. வேகம்; அதிக சத்தம்", "மணிக்கு 100 கி.மீ. வேகம்; புகை வரும்", "மணிக்கு 80 கி.மீ. வேகம்"],
+          ans: 0,
+          reason: "சக்கரங்கள் இல்லாததால் உராய்வும் ஒலி மாசுபாடும் கிடையாது; மேக்லெவ் ரயில் மணிக்கு 500 கி.மீ. வேகத்தில் மிக விரைவாகப் பயணிக்கும்."
+        },
+        {
+          topic: "மருத்துவப் பயன்கள்",
+          q: "28. மனித உடலின் உள்ளுறுப்புகளைப் படம் பிடிக்கப் பயன்படும் MRI ஸ்கேனரில் எது பயன்படுகிறது?",
+          opts: ["வலிமையான மின்காந்தங்கள்", "சாதாரண கண்ணாடி", "மரத் தகடுகள்", "ஒலிபெருக்கி"],
+          ans: 0,
+          reason: "MRI (Magnetic Resonance Imaging) கருவியில் வலிமையான மின்காந்தப்புலம் மற்றும் ரேடியோ அலைகள் மூலம் உடலின் உள்ளுறுப்புகள் துல்லியமாகப் படம் பிடிக்கப்படுகின்றன."
+        },
+        {
+          topic: "அன்றாட வாழ்வில் காந்தம்",
+          q: "29. ஏடிஎம் (ATM) அட்டைகளின் பின்புறம் உள்ள கருப்புப் பட்டையில் தகவல்கள் எவ்வாறு சேமிக்கப்படுகின்றன?",
+          opts: ["காந்தத் துகள்களால்", "மை எழுத்துகளால்", "நீர்த் துளிகளால்", "நெகிழி நூலால்"],
+          ans: 0,
+          reason: "வங்கி ஏடிஎம் அட்டைகளின் பின்புறம் உள்ள காந்தப் பட்டையில் (Magnetic Stripe) நுண்ணிய இரும்பு ஆக்சைடு காந்தத் துகள்கள் மூலம் தகவல்கள் சேமிக்கப்படுகின்றன."
+        },
+        {
+          topic: "தொழிற்சாலைப் பயன்கள்",
+          q: "30. குப்பைக் கிடங்குகளில் இரும்புப் பொருள்களைப் பிரித்தெடுக்கப் பயன்படும் பளுதூக்கிகளில் எது உள்ளது?",
+          opts: ["வலிமையான மின்காந்தம்", "லாடக் காந்தம் மட்டும்", "காந்த ஊசி", "மரக் கட்டை"],
+          ans: 0,
+          reason: "மின்சாரம் பாயும்போது இரும்பைக் கவரவும், மின்சாரத்தை நிறுத்தியவுடன் கீழே விடவும் முடியும் என்பதால் பளுதூக்கிகளில் மின்காந்தம் பயன்படுகிறது."
+        }
+      ];
+
+      /* MODULE 5: QUIZ */
+      const quizState = {
+        idx: 0,
+        score: 0,
+        answered: false,
+        currentReasonSpeech: ""
+      };
+
+      function renderQuiz() {
+        const item = questionBank30[quizState.idx];
+        quizState.answered = false;
+
+        document.getElementById("q-num").textContent = `${quizState.idx + 1} / ${questionBank30.length}`;
+        document.getElementById("q-score").textContent = `⭐ ${quizState.score}`;
+        document.getElementById("q-rank").textContent =
+          quizState.score >= 24 ? "🏆 காந்த மேதை" : quizState.score >= 15 ? "🌟 சிறப்பு" : "🌱 கற்றல்";
+
+        document.getElementById("quiz-topic-badge").textContent = `பாடப்பகுதி: ${item.topic}`;
+        document.getElementById("quiz-question-text").textContent = item.q;
+
+        const reasonPanel = document.getElementById("quiz-reason-panel");
+        reasonPanel.classList.remove("show", "is-correct", "is-wrong");
+
+        const grid = document.getElementById("quiz-options-grid");
+        grid.innerHTML = "";
+
+        item.opts.forEach((optText, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt-btn";
+          btn.textContent = optText;
+          btn.addEventListener("click", () => {
+            if (quizState.answered) return;
+            quizState.answered = true;
+
+            const all = grid.querySelectorAll(".quiz-opt-btn");
+            const isCorrect = i === item.ans;
+            const statusEl = document.getElementById("quiz-reason-status");
+            const bodyEl = document.getElementById("quiz-reason-body");
+            const nextBtn = document.getElementById("btn-next-q");
+
+            if (isCorrect) {
+              btn.classList.add("correct");
+              quizState.score++;
+              playSound("success");
+              reasonPanel.classList.add("show", "is-correct");
+              statusEl.textContent = "✅ மிகச் சரியான விடை! காரணம்:";
+              quizState.currentReasonSpeech = `சரியான விடை! ${item.reason}`;
+            } else {
+              btn.classList.add("wrong");
+              all[item.ans].classList.add("correct");
+              playSound("repel");
+              reasonPanel.classList.add("show", "is-wrong");
+              statusEl.textContent = `❌ தவறான விடை! சரியான விடை: "${item.opts[item.ans]}". காரணம்:`;
+              quizState.currentReasonSpeech = `தவறான விடை. சரியான விடை ${item.opts[item.ans]}. காரணம்: ${item.reason}`;
+            }
+
+            bodyEl.textContent = item.reason;
+            document.getElementById("q-score").textContent = `⭐ ${quizState.score}`;
+
+            if (quizState.idx < questionBank30.length - 1) {
+              nextBtn.textContent = "➡️ அடுத்த கேள்வி";
+              nextBtn.style.display = "inline-flex";
+            } else {
+              nextBtn.textContent = "🏁 நிறைவு பெற்றது (மீண்டும் தொடங்கு)";
+              nextBtn.style.display = "inline-flex";
+              showToast(`30 வினாக்களும் நிறைவடைந்தன! உங்கள் மதிப்பெண்: ${quizState.score} / 30`);
+            }
+
+            setTimeout(() => speakTamil(quizState.currentReasonSpeech), 220);
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      /* MODULE 6: விளையாட்டுப் போட்டி */
+      const tugState = {
+        ropePos: 0,
+        t1Score: 0,
+        t2Score: 0,
+        t1Index: 0,
+        t2Index: 1,
+        t1Locked: false,
+        t2Locked: false,
+        gameOver: false,
+        secondsElapsed: 0,
+        timerHandle: null,
+        animPhase: 0
+      };
+
+      function getNextUniqueQuestionIndex(excludeIdx, currentIdx) {
+        let next = (currentIdx + 2) % questionBank30.length;
+        if (next === excludeIdx) {
+          next = (next + 1) % questionBank30.length;
+        }
+        return next;
+      }
+
+      function renderTeamQuestion(teamNum) {
+        if (tugState.gameOver) return;
+        const isT1 = teamNum === 1;
+        const qIdx = isT1 ? tugState.t1Index : tugState.t2Index;
+        const item = questionBank30[qIdx];
+
+        const qTextEl = document.getElementById(isT1 ? "t1-q-text" : "t2-q-text");
+        const optsBox = document.getElementById(isT1 ? "t1-opts-box" : "t2-opts-box");
+        const statusEl = document.getElementById(isT1 ? "t1-status" : "t2-status");
+
+        qTextEl.textContent = item.q.replace(/^\d+\.\s*/, "");
+        optsBox.innerHTML = "";
+        statusEl.textContent = isT1
+          ? "🔵 சரியான விடையைத் தொட்டு இடது பக்கம் இழுக்கவும்!"
+          : "🔴 சரியான விடையைத் தொட்டு வலது பக்கம் இழுக்கவும்!";
+
+        if (isT1) tugState.t1Locked = false;
+        else tugState.t2Locked = false;
+
+        item.opts.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "team-opt-btn";
+          btn.textContent = optText;
+          btn.addEventListener("click", () => {
+            if (tugState.gameOver) return;
+            if (isT1 && tugState.t1Locked) return;
+            if (!isT1 && tugState.t2Locked) return;
+
+            if (isT1) tugState.t1Locked = true;
+            else tugState.t2Locked = true;
+
+            const siblings = optsBox.querySelectorAll(".team-opt-btn");
+            siblings.forEach(b => (b.disabled = true));
+
+            if (optIdx === item.ans) {
+              btn.classList.add("hit-correct");
+              playSound("attract");
+              if (isT1) {
+                tugState.t1Score++;
+                tugState.ropePos = Math.max(-100, tugState.ropePos - 20);
+                statusEl.textContent = "✅ சரி! அணி 1 கயிற்றை இழுத்தது! (+1)";
+              } else {
+                tugState.t2Score++;
+                tugState.ropePos = Math.min(100, tugState.ropePos + 20);
+                statusEl.textContent = "✅ சரி! அணி 2 கயிற்றை இழுத்தது! (+1)";
+              }
+            } else {
+              btn.classList.add("hit-wrong");
+              siblings[item.ans].classList.add("hit-correct");
+              playSound("repel");
+              if (isT1) {
+                tugState.ropePos = Math.min(100, tugState.ropePos + 10);
+                statusEl.textContent = "❌ தவறு! கயிறு எதிரணி பக்கம் நகர்ந்தது!";
+              } else {
+                tugState.ropePos = Math.max(-100, tugState.ropePos - 10);
+                statusEl.textContent = "❌ தவறு! கயிறு எதிரணி பக்கம் நகர்ந்தது!";
+              }
+            }
+
+            updateTugScoreboard();
+            checkTugWinner();
+
+            if (!tugState.gameOver) {
+              setTimeout(() => {
+                if (isT1) {
+                  tugState.t1Index = getNextUniqueQuestionIndex(tugState.t2Index, tugState.t1Index);
+                  renderTeamQuestion(1);
+                } else {
+                  tugState.t2Index = getNextUniqueQuestionIndex(tugState.t1Index, tugState.t2Index);
+                  renderTeamQuestion(2);
+                }
+              }, 950);
+            }
+          });
+          optsBox.appendChild(btn);
+        });
+      }
+
+      function updateTugScoreboard() {
+        document.getElementById("t1-score-badge").textContent = `புள்ளிகள்: ${tugState.t1Score}`;
+        document.getElementById("t2-score-badge").textContent = `புள்ளிகள்: ${tugState.t2Score}`;
+        document.getElementById("tug-p1-pts").textContent = tugState.t1Score;
+        document.getElementById("tug-p2-pts").textContent = tugState.t2Score;
+      }
+
+      function checkTugWinner() {
+        const banner = document.getElementById("tug-winner-banner");
+        if (tugState.ropePos <= -100) {
+          tugState.gameOver = true;
+          clearInterval(tugState.timerHandle);
+          playSound("success");
+          banner.textContent = "🏆 வாழ்த்துகள்! அணி 1 (நீல அணி) விளையாட்டுப் போட்டியில் வெற்றி பெற்றது! 🎉";
+          banner.classList.add("show");
+          speakTamil("வாழ்த்துகள்! அணி ஒன்று விளையாட்டுப் போட்டியில் வெற்றி பெற்றது!");
+        } else if (tugState.ropePos >= 100) {
+          tugState.gameOver = true;
+          clearInterval(tugState.timerHandle);
+          playSound("success");
+          banner.textContent = "🏆 வாழ்த்துகள்! அணி 2 (சிவப்பு அணி) விளையாட்டுப் போட்டியில் வெற்றி பெற்றது! 🎉";
+          banner.classList.add("show");
+          speakTamil("வாழ்த்துகள்! அணி இரண்டு விளையாட்டுப் போட்டியில் வெற்றி பெற்றது!");
+        }
+      }
+
+      function resetTugGame() {
+        clearInterval(tugState.timerHandle);
+        tugState.ropePos = 0;
+        tugState.t1Score = 0;
+        tugState.t2Score = 0;
+        tugState.gameOver = false;
+        tugState.secondsElapsed = 0;
+
+        tugState.t1Index = Math.floor(Math.random() * questionBank30.length);
+        tugState.t2Index = (tugState.t1Index + 7) % questionBank30.length;
+
+        document.getElementById("tug-winner-banner").classList.remove("show");
+        document.getElementById("tug-timer").textContent = "⏱️ 00:00";
+        updateTugScoreboard();
+        renderTeamQuestion(1);
+        renderTeamQuestion(2);
+
+        tugState.timerHandle = setInterval(() => {
+          if (tugState.gameOver || appState.activeMod !== "mod-tug") return;
+          tugState.secondsElapsed++;
+          const mins = String(Math.floor(tugState.secondsElapsed / 60)).padStart(2, "0");
+          const secs = String(tugState.secondsElapsed % 60).padStart(2, "0");
+          document.getElementById("tug-timer").textContent = `⏱️ ${mins}:${secs}`;
+        }, 1000);
+      }
+
+      function drawTugPlayer(ctx, x, y, color, facingRight, leanPhase) {
+        ctx.save();
+        ctx.translate(x, y);
+        const lean = facingRight ? -0.22 + Math.sin(leanPhase) * 0.05 : 0.22 - Math.sin(leanPhase) * 0.05;
+        ctx.rotate(lean);
+
+        ctx.fillStyle = "#fde68a";
+        ctx.beginPath();
+        ctx.arc(0, -44, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = color;
+        ctx.fillRect(-11, -49, 22, 5);
+
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.roundRect(-10, -32, 20, 26, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-5, -6);
+        ctx.lineTo(facingRight ? 10 : -14, 16);
+        ctx.moveTo(5, -6);
+        ctx.lineTo(facingRight ? -10 : 14, 16);
+        ctx.stroke();
+
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.moveTo(0, -24);
+        ctx.lineTo(facingRight ? 22 : -22, -16);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function renderTugCanvas() {
+        const canvas = document.getElementById("canvas-tug");
+        if (!canvas) return;
+        const { ctx, w, h } = setupCanvasResolution(canvas);
+        ctx.clearRect(0, 0, w, h);
+
+        tugState.animPhase += 0.08;
+        const cx = w / 2;
+        const groundY = h * 0.72;
+
+        ctx.strokeStyle = "#475569";
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.moveTo(cx, 16);
+        ctx.lineTo(cx, h - 12);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const maxShift = w * 0.24;
+        const knotX = cx + (tugState.ropePos / 100) * maxShift;
+
+        ctx.fillStyle = "rgba(37, 99, 235, 0.16)";
+        ctx.fillRect(0, groundY, cx - maxShift, h - groundY);
+        ctx.fillStyle = "rgba(220, 38, 38, 0.16)";
+        ctx.fillRect(cx + maxShift, groundY, w - (cx + maxShift), h - groundY);
+
+        ctx.fillStyle = "#1d4ed8";
+        ctx.font = "800 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("🔵 அணி 1 எல்லை", cx - maxShift, groundY + 24);
+
+        ctx.fillStyle = "#dc2626";
+        ctx.fillText("🔴 அணி 2 எல்லை", cx + maxShift, groundY + 24);
+
+        const ropeY = groundY - 32;
+        const ropeStart = knotX - w * 0.34;
+        const ropeEnd = knotX + w * 0.34;
+
+        ctx.strokeStyle = "#92400e";
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.moveTo(ropeStart, ropeY);
+        ctx.lineTo(ropeEnd, ropeY);
+        ctx.stroke();
+
+        drawTugPlayer(ctx, knotX - 54, groundY - 16, "#2563eb", true, tugState.animPhase);
+        drawTugPlayer(ctx, knotX - 96, groundY - 16, "#1d4ed8", true, tugState.animPhase + 0.7);
+
+        drawTugPlayer(ctx, knotX + 54, groundY - 16, "#ef4444", false, tugState.animPhase + 0.4);
+        drawTugPlayer(ctx, knotX + 96, groundY - 16, "#dc2626", false, tugState.animPhase + 1.1);
+
+        ctx.fillStyle = "#f59e0b";
+        ctx.beginPath();
+        ctx.arc(knotX, ropeY, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.moveTo(knotX - 4, ropeY + 8);
+        ctx.lineTo(knotX + 4, ropeY + 8);
+        ctx.lineTo(knotX + 6, ropeY + 28);
+        ctx.lineTo(knotX, ropeY + 22);
+        ctx.lineTo(knotX - 6, ropeY + 28);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      /* MODULE 7: கதை (மந்திர மோதிரமும் மாயக் குச்சியும்) */
+      const storyScenes = [
+        {
+          title: "காட்சி 1: படிப்புக் கவலையில் நிலா & சாமியாரின் 'NO' குச்சி",
+          text: "நிலா என்ற பத்தாம் வகுப்பு மாணவி படிக்க மிகவும் சிரமப்பட்டாள். பரீட்சையில் பாஸ் ஆவோமா, மாட்டோமா என்று வருத்தத்தோடு சாமியாரைப் பார்க்கச் சென்றாள். சாமியார் தன் முன்னால் தொங்கிய மந்திரக் குச்சியைச் சுற்றிவிட்டார். அது 'NO' பக்கம் வந்து நின்றது! சாமியார், நீ பாஸ் ஆக மாட்டாய் என்று சொல்ல, நிலா சோகமாக உட்கார்ந்துவிட்டாள்.",
+          showDemo: true,
+          defaultStick: "NO"
+        },
+        {
+          title: "காட்சி 2: ₹5,000 மந்திர மோதிரமும் சாமியாரின் நிபந்தனையும்",
+          text: "அப்போது சாமியார், சரி கவலைப்படாதே! என்னிடம் ஒரு மந்திர மோதிரம் இருக்கிறது, அதன் விலை 5,000 ரூபாய். அதை வாங்கி, நீ காலையில் 4 மணிக்கும் இரவு 11 மணிக்கும் குளித்துவிட்டு பூஜை செய்து வந்தால் உன் ரிசல்ட் மாறும். வேண்டுமென்றால் ஒரு முறை முயற்சி செய்து பார்! என்றார்.",
+          showDemo: false,
+          defaultStick: "NO"
+        },
+        {
+          title: "காட்சி 3: மோதிரத்தோடு தொட்டுக் கும்பிட்டதும் 'NO' → 'YES' ஆன அதிசயம்!",
+          text: "அடுத்த நாள் நிலா அதிகாலை 4 மணிக்கும், இரவு 11 மணிக்கும் குளித்துவிட்டு பூஜை செய்தாள். மறுநாள் அந்த மந்திர மோதிரத்தைப் போட்டுக்கொண்டு வந்து, குச்சியைப் பக்தியுடன் தொட்டுக் கும்பிட்டாள். உடனே அந்தக் குச்சி தானாக 'NO' பக்கத்திலிருந்து 'YES' பக்கத்திற்கு மாறியது!",
+          showDemo: true,
+          defaultStick: "YES"
+        },
+        {
+          title: "காட்சி 4: சாமியாரின் நம்பிக்கை வார்த்தையும் 'டைம் பாஸ்' படிப்பும்",
+          text: "குச்சி 'YES' பக்கம் திரும்பியதும் சாமியார், இனி நீ பாஸ் ஆவதை யாராலும் மாற்ற முடியாது! ஆனால் ஒரு விஷயம் — பூஜை செய்தபின் தூக்கம் வரவில்லை என்றால், அந்த நேரத்தில் சும்மா டைம் பாஸுக்காகப் புத்தகத்தை எடுத்துப் படி! என்று சொல்லி நம்பிக்கை கொடுத்து அனுப்பினார்.",
+          showDemo: false,
+          defaultStick: "YES"
+        },
+        {
+          title: "காட்சி 5: மாவட்டத்திலேயே முதலிடம் பிடித்த நிலா!",
+          text: "சாமியார் சொன்னபடியே நிலாவும் டைம் பாஸுக்காகப் படிக்க ஆரம்பித்தாள். தினமும் அதிகாலையிலும் இரவிலும் படிக்கும் பழக்கம் வந்ததால், நன்றாகப் படித்துத் தேர்வில் மாவட்டத்திலேயே முதல் மாணவியாக வெற்றி பெற்றாள்!",
+          showDemo: false,
+          defaultStick: "YES"
+        },
+        {
+          title: "காட்சி 6: காந்தவியல் ரகசியம் & முயற்சியின் வெற்றி!",
+          text: "நிலா சாமியாருக்கு நன்றி சொல்ல வந்தபோது சாமியார் உண்மையைச் சொன்னார்: அது மந்திரக் குச்சியும் இல்லை, மோதிரமும் இல்லை; இரண்டிலும் நான் காந்த ஊசியை வைத்திருந்தேன். ஒத்த துருவங்கள் ஒன்றையொன்று விலக்கும், வெவ்வேறு துருவங்கள் ஈர்க்கும்! அந்தக் காந்த விசையால்தான் 'NO' விலகி 'YES' பக்கம் திரும்பியது. மந்திரத்தை விட, உன் விடாமுயற்சிதான் உன்னை ஜெயிக்க வைத்தது!",
+          showDemo: true,
+          defaultStick: "YES"
+        }
+      ];
+
+      const storyState = {
+        currentScene: 0,
+        stickState: "NO",
+        isPlayingAll: false
+      };
+
+      function stopStoryAudio() {
+        storyState.isPlayingAll = false;
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+
+      function drawStoryCharacter(ctx, x, y, name, robeColor, isSwami = false, happy = true, sitting = false) {
+        ctx.save();
+        const yOffset = sitting ? 25 : 0;
+        y += yOffset;
+
+        ctx.fillStyle = robeColor;
+        ctx.beginPath();
+        ctx.roundRect(x - 25, y + 35, 50, sitting ? 50 : 75, 12);
+        ctx.fill();
+
+        ctx.fillStyle = "#fde68a";
+        ctx.beginPath();
+        ctx.arc(x, y, 28, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#92400e";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        if (isSwami) {
+          ctx.fillStyle = "#f8fafc";
+          ctx.beginPath();
+          ctx.moveTo(x - 20, y + 10);
+          ctx.lineTo(x, y + 52);
+          ctx.lineTo(x + 20, y + 10);
+          ctx.fill();
+          ctx.fillStyle = "#ea580c";
+          ctx.beginPath();
+          ctx.arc(x, y - 16, 26, Math.PI, 0);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = "#1e293b";
+          ctx.beginPath();
+          ctx.arc(x, y - 6, 29, Math.PI, 0);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(x - 30, y + 5, 10, 0, Math.PI * 2);
+          ctx.arc(x + 30, y + 5, 10, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = "#1e293b";
+        ctx.beginPath();
+        ctx.arc(x - 9, y - 4, 3.5, 0, Math.PI * 2);
+        ctx.arc(x + 9, y - 4, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        if (happy) {
+          ctx.arc(x, y + 6, 9, 0.1 * Math.PI, 0.9 * Math.PI);
+        } else {
+          ctx.arc(x, y + 16, 9, 1.1 * Math.PI, 1.9 * Math.PI);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = "#1e293b";
+        ctx.font = "bold 14px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(name, x, y + (sitting ? 105 : 130));
+        ctx.restore();
+      }
+
+      function drawStoryHangingStick(ctx, cx, cy, state, showXray = false) {
+        ctx.save();
+        ctx.strokeStyle = "#78350f";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(cx - 80, cy + 120);
+        ctx.lineTo(cx + 80, cy + 120);
+        ctx.moveTo(cx, cy + 120);
+        ctx.lineTo(cx, cy - 50);
+        ctx.lineTo(cx + 70, cy - 50);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx + 70, cy - 50);
+        ctx.lineTo(cx + 70, cy + 10);
+        ctx.stroke();
+
+        ctx.translate(cx + 70, cy + 10);
+        ctx.rotate(state === "YES" ? Math.PI : 0);
+
+        ctx.fillStyle = "#ef4444";
+        ctx.fillRect(-75, -14, 75, 28);
+        ctx.fillStyle = "#10b981";
+        ctx.fillRect(0, -14, 75, 28);
+
+        ctx.fillStyle = "white";
+        ctx.font = "bold 14px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(state === "NO" ? "NO" : "YES", -38, 5);
+        ctx.fillText(state === "NO" ? "YES" : "NO", 38, 5);
+
+        if (showXray) {
+          ctx.fillStyle = "#fef08a";
+          ctx.fillRect(-65, -6, 25, 12);
+          ctx.fillStyle = "#000";
+          ctx.font = "bold 10px sans-serif";
+          ctx.fillText("N", -52, 4);
+        }
+        ctx.restore();
+      }
+
+      function drawStoryCartoonScene(idx) {
+        const c = document.getElementById("storyCanvas");
+        if (!c) return;
+        const ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, c.width, c.height);
+
+        ctx.fillStyle = idx === 4 ? "#1e293b" : "#e0f2fe";
+        ctx.fillRect(0, 0, c.width, 250);
+        ctx.fillStyle = idx === 4 ? "#334155" : "#86efac";
+        ctx.fillRect(0, 250, c.width, 80);
+
+        if (idx === 0) {
+          drawStoryCharacter(ctx, 175, 145, "நிலா (சோகம்)", "#ec4899", false, false, true);
+          drawStoryHangingStick(ctx, 320, 120, storyState.stickState, false);
+          drawStoryCharacter(ctx, 580, 145, "சாமியார்", "#f97316", true, true, false);
+          ctx.fillStyle = "#b91c1c";
+          ctx.font = "bold 16px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText('"குச்சி NO காட்டுது... நீ பாஸ் ஆக மாட்ட!"', 380, 38);
+        } else if (idx === 1) {
+          drawStoryCharacter(ctx, 200, 145, "நிலா", "#ec4899", false, true, false);
+          drawStoryCharacter(ctx, 560, 145, "சாமியார்", "#f97316", true, true, false);
+
+          ctx.strokeStyle = "#eab308";
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.arc(380, 145, 28, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = "#ef4444";
+          ctx.beginPath();
+          ctx.arc(380, 115, 9, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#1e3a8a";
+          ctx.font = "bold 16px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("💍 மந்திர மோதிரம் - விலை ₹5,000 (4 AM & 11 PM பூஜை)", 380, 42);
+        } else if (idx === 2) {
+          drawStoryCharacter(ctx, 195, 145, "நிலா + மந்திர மோதிரம்", "#ec4899", false, true, false);
+          ctx.fillStyle = "#facc15";
+          ctx.beginPath();
+          ctx.arc(245, 175, 11, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#ca8a04";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          drawStoryHangingStick(ctx, 320, 120, storyState.stickState, false);
+          drawStoryCharacter(ctx, 580, 145, "சாமியார்", "#f97316", true, true, false);
+
+          ctx.fillStyle = "#047857";
+          ctx.font = "bold 16px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("✨ தொட்டுக் கும்பிட்டதும் குச்சி NO-விலிருந்து YES-ஆக மாறியது! ✨", 380, 38);
+        } else if (idx === 3) {
+          drawStoryCharacter(ctx, 210, 145, "நிலா (நம்பிக்கை)", "#ec4899", false, true, false);
+          drawStoryCharacter(ctx, 550, 145, "சாமியார்", "#f97316", true, true, false);
+
+          ctx.fillStyle = "#fef08a";
+          ctx.fillRect(150, 25, 460, 58);
+          ctx.strokeStyle = "#d97706";
+          ctx.strokeRect(150, 25, 460, 58);
+          ctx.fillStyle = "#7c2d12";
+          ctx.font = "bold 15px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText('"நீ பாஸ் ஆவதை யாராலும் மாற்ற முடியாது!', 380, 48);
+          ctx.fillText('தூக்கம் வரலைன்னா சும்மா டைம் பாஸுக்குப் படி!"', 380, 70);
+        } else if (idx === 4) {
+          ctx.fillStyle = "#fef08a";
+          ctx.beginPath();
+          ctx.arc(660, 55, 24, 0, Math.PI * 2);
+          ctx.fill();
+
+          drawStoryCharacter(ctx, 220, 145, "நிலா (மாவட்ட முதலிடம்!)", "#ec4899", false, true, false);
+          ctx.fillStyle = "#92400e";
+          ctx.fillRect(320, 190, 150, 60);
+          ctx.fillStyle = "#3b82f6";
+          ctx.fillRect(345, 165, 100, 25);
+          ctx.fillStyle = "white";
+          ctx.font = "bold 13px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("அறிவியல் புத்தகம்", 395, 182);
+
+          ctx.fillStyle = "#fef08a";
+          ctx.fillRect(490, 110, 220, 70);
+          ctx.fillStyle = "#b45309";
+          ctx.font = "bold 16px sans-serif";
+          ctx.fillText("🏆 10-ஆம் வகுப்பு ரிசல்ட்", 600, 138);
+          ctx.fillText("மாவட்டத்தில் 1-ஆம் இடம்!", 600, 163);
+        } else if (idx === 5) {
+          drawStoryCharacter(ctx, 170, 145, "நிலா + காந்த மோதிரம் (N)", "#ec4899", false, true, false);
+          ctx.fillStyle = "#ef4444";
+          ctx.fillRect(215, 180, 35, 20);
+          ctx.fillStyle = "white";
+          ctx.font = "bold 13px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("N", 232, 195);
+
+          drawStoryHangingStick(ctx, 320, 120, storyState.stickState, true);
+          drawStoryCharacter(ctx, 590, 145, "சாமியார் (உண்மை விளக்கம்)", "#f97316", true, true, false);
+
+          ctx.fillStyle = "#1e3a8a";
+          ctx.font = "bold 15px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("ஒத்த துருவங்கள் விலக்கும் (N ↔ N) | முயற்சியே மிகப்பெரிய சக்தி!", 380, 38);
+        }
+      }
+
+      function renderStoryScene(idx) {
+        storyState.currentScene = idx;
+        const s = storyScenes[idx];
+        document.getElementById("sceneBadge").textContent = s.title;
+        document.getElementById("storySubtitle").textContent = s.text;
+        document.getElementById("magicDemoBox").style.display = s.showDemo ? "block" : "none";
+        storyState.stickState = s.defaultStick;
+
+        document.querySelectorAll("#sceneDots .dot").forEach((d, i) => {
+          d.classList.toggle("active", i === idx);
+        });
+
+        drawStoryCartoonScene(idx);
+      }
+
+      function initStoryDots() {
+        const dotsDiv = document.getElementById("sceneDots");
+        dotsDiv.innerHTML = "";
+        storyScenes.forEach((_, idx) => {
+          const d = document.createElement("div");
+          d.className = "dot" + (idx === 0 ? " active" : "");
+          d.addEventListener("click", () => {
+            stopStoryAudio();
+            renderStoryScene(idx);
+          });
+          dotsDiv.appendChild(d);
+        });
+      }
+
+      function playAllStoryScenes() {
+        storyState.isPlayingAll = true;
+        let idx = storyState.currentScene;
+        function playNext() {
+          if (!storyState.isPlayingAll || idx >= storyScenes.length) {
+            storyState.isPlayingAll = false;
+            return;
+          }
+          renderStoryScene(idx);
+          speakTamil(storyScenes[idx].text, () => {
+            idx++;
+            if (storyState.isPlayingAll && idx < storyScenes.length) {
+              setTimeout(playNext, 700);
+            } else {
+              storyState.isPlayingAll = false;
+            }
+          });
+        }
+        playNext();
+      }
+
+      /* POINTER / TOUCH & UI EVENTS */
+      function bindCanvasInteractions() {
+        const cField = document.getElementById("canvas-field");
+        const onFieldDown = (e) => {
+          fieldState.dragging = true;
+          onFieldMove(e);
+        };
+        const onFieldMove = (e) => {
+          if (!fieldState.dragging) return;
+          e.preventDefault();
+          const pos = getPointerPos(cField, e);
+          const rect = cField.getBoundingClientRect();
+          fieldState.nailXRatio = Math.max(0.06, Math.min(0.94, pos.x / rect.width));
+          fieldState.nailYRatio = Math.max(0.10, Math.min(0.90, pos.y / rect.height));
+        };
+        const onFieldUp = () => { fieldState.dragging = false; };
+
+        cField.addEventListener("mousedown", onFieldDown);
+        cField.addEventListener("mousemove", onFieldMove);
+        window.addEventListener("mouseup", onFieldUp);
+        cField.addEventListener("touchstart", onFieldDown, { passive: false });
+        cField.addEventListener("touchmove", onFieldMove, { passive: false });
+        window.addEventListener("touchend", onFieldUp);
+
+        const cPoles = document.getElementById("canvas-poles");
+        const onPolesDown = (e) => {
+          const pos = getPointerPos(cPoles, e);
+          const rect = cPoles.getBoundingClientRect();
+          const ratioX = pos.x / rect.width;
+          const dist1 = Math.abs(ratioX - polesState.mag1XRatio);
+          const dist2 = Math.abs(ratioX - polesState.mag2XRatio);
+          polesState.draggingWhich = dist1 <= dist2 ? "mag1" : "mag2";
+          onPolesMove(e);
+        };
+        const onPolesMove = (e) => {
+          if (!polesState.draggingWhich) return;
+          e.preventDefault();
+          const pos = getPointerPos(cPoles, e);
+          const rect = cPoles.getBoundingClientRect();
+          const ratioX = Math.max(0.12, Math.min(0.88, pos.x / rect.width));
+          if (polesState.draggingWhich === "mag1") {
+            polesState.mag1XRatio = ratioX;
+          } else {
+            polesState.mag2XRatio = ratioX;
+          }
+        };
+        const onPolesUp = () => { polesState.draggingWhich = null; };
+
+        cPoles.addEventListener("mousedown", onPolesDown);
+        cPoles.addEventListener("mousemove", onPolesMove);
+        window.addEventListener("mouseup", onPolesUp);
+        cPoles.addEventListener("touchstart", onPolesDown, { passive: false });
+        cPoles.addEventListener("touchmove", onPolesMove, { passive: false });
+        window.addEventListener("touchend", onPolesUp);
+
+        const cEarth = document.getElementById("canvas-earth");
+        const onEarthDown = (e) => {
+          earthState.dragging = true;
+          earthState.angularVelocity = 0;
+          onEarthMove(e);
+        };
+        const onEarthMove = (e) => {
+          if (!earthState.dragging) return;
+          e.preventDefault();
+          const pos = getPointerPos(cEarth, e);
+          const rect = cEarth.getBoundingClientRect();
+          const angle = Math.atan2(pos.y - rect.height / 2, pos.x - rect.width / 2) + Math.PI / 2;
+          earthState.magnetAngle = angle;
+        };
+        const onEarthUp = () => {
+          if (!earthState.dragging) return;
+          earthState.dragging = false;
+          playSound("repel");
+        };
+
+        cEarth.addEventListener("mousedown", onEarthDown);
+        cEarth.addEventListener("mousemove", onEarthMove);
+        window.addEventListener("mouseup", onEarthUp);
+        cEarth.addEventListener("touchstart", onEarthDown, { passive: false });
+        cEarth.addEventListener("touchmove", onEarthMove, { passive: false });
+        window.addEventListener("touchend", onEarthUp);
+      }
+
+      function bindUIEvents() {
+        document.querySelectorAll(".reason-toggle-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const targetId = btn.dataset.target;
+            const wrapper = document.getElementById(targetId);
+            const isOpen = wrapper.classList.toggle("open");
+            btn.setAttribute("aria-expanded", String(isOpen));
+            playSound("click");
+          });
+        });
+
+        document.querySelectorAll(".nav-tab").forEach(tab => {
+          tab.addEventListener("click", () => {
+            const target = tab.dataset.mod;
+            appState.activeMod = target;
+            document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+            tab.classList.add("active");
+            document.querySelectorAll(".module-section").forEach(s => s.classList.remove("active"));
+            document.getElementById(target).classList.add("active");
+            if (target === "mod-story") {
+              drawStoryCartoonScene(storyState.currentScene);
+            }
+            playSound("click");
+          });
+        });
+
+        const btnSound = document.getElementById("btn-sound");
+        btnSound.addEventListener("click", () => {
+          appState.sound = !appState.sound;
+          btnSound.classList.toggle("active", appState.sound);
+          document.getElementById("sound-label").textContent = appState.sound ? "ஒலி: உண்டு" : "ஒலி: இல்லை";
+          if (!appState.sound && "speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+            storyState.isPlayingAll = false;
+          }
+          if (appState.sound) playSound("click");
+        });
+
+        const btnTeacher = document.getElementById("btn-teacher");
+        const drawer = document.getElementById("teacher-drawer");
+        btnTeacher.addEventListener("click", () => {
+          const open = drawer.classList.toggle("open");
+          btnTeacher.classList.toggle("active", open);
+          playSound("click");
+        });
+
+        document.getElementById("btn-font-inc").addEventListener("click", () => {
+          appState.fontScale = Math.min(1.28, Number((appState.fontScale + 0.08).toFixed(2)));
+          document.documentElement.style.setProperty("--font-scale", appState.fontScale);
+        });
+        document.getElementById("btn-font-dec").addEventListener("click", () => {
+          appState.fontScale = Math.max(0.86, Number((appState.fontScale - 0.08).toFixed(2)));
+          document.documentElement.style.setProperty("--font-scale", appState.fontScale);
+        });
+        document.getElementById("btn-fullscreen").addEventListener("click", () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => showToast("முழுத்திரை அனுமதிக்கப்படவில்லை."));
+          } else {
+            document.exitFullscreen().catch(() => {});
+          }
+        });
+
+        // Module 1
+        document.getElementById("btn-reset-nail").addEventListener("click", () => {
+          fieldState.nailXRatio = 0.13;
+          fieldState.nailYRatio = 0.25;
+          fieldState.wasInside = false;
+          playSound("click");
+        });
+        document.getElementById("btn-toggle-lines").addEventListener("click", (e) => {
+          fieldState.showLines = !fieldState.showLines;
+          e.target.textContent = fieldState.showLines ? "〰️ விசைக்கோடுகள்: காட்டு" : "〰️ விசைக்கோடுகள்: மறை";
+          playSound("click");
+        });
+        document.getElementById("btn-flip-field-magnet").addEventListener("click", () => {
+          fieldState.leftIsNorth = !fieldState.leftIsNorth;
+          playSound("click");
+        });
+        document.getElementById("btn-sprinkle-iron").addEventListener("click", () => {
+          if (fieldState.filings.length > 0) {
+            fieldState.filings = [];
+          } else {
+            generateNaturalSprinkledFilings();
+            playSound("attract");
+          }
+        });
+        document.getElementById("btn-speak-field").addEventListener("click", () => {
+          speakTamil("காந்தத்தைச் சுற்றி அதன் காந்த விசை உணரப்படும் பகுதியே காந்தப்புலம் ஆகும். இரும்பு ஆணி காந்தப்புல எல்லைக்கு வெளியே இருக்கும்போது ஈர்க்கப்படாது; காந்தப்புலத்திற்குள் சென்றவுடன் காந்த விசையால் உள்நோக்கி ஈர்க்கப்பட்டு காந்த முனையில் ஒட்டிக்கொள்ளும். இரும்புத் துகள்களைத் தூவும்போது, அவை வடமுனையிலிருந்து தென்முனைக்கு கோள வடிவ வளையமாகச் செல்லும் காந்த விசைக்கோடுகளின் வடிவத்திலேயே இயற்கையாக ஒழுங்கமைகின்றன.");
+        });
+
+        // Module 2
+        document.getElementById("btn-flip-left-mag").addEventListener("click", () => {
+          polesState.mag1LeftIsNorth = !polesState.mag1LeftIsNorth;
+          polesState.mag1XRatio = 0.24;
+          polesState.mag2XRatio = 0.74;
+          playSound("click");
+        });
+        document.getElementById("btn-flip-right-mag").addEventListener("click", () => {
+          polesState.mag2LeftIsNorth = !polesState.mag2LeftIsNorth;
+          polesState.mag1XRatio = 0.24;
+          polesState.mag2XRatio = 0.74;
+          playSound("click");
+        });
+        document.getElementById("btn-reset-poles").addEventListener("click", () => {
+          polesState.mag1XRatio = 0.24;
+          polesState.mag2XRatio = 0.74;
+          playSound("click");
+        });
+        document.getElementById("btn-speak-poles").addEventListener("click", () => {
+          speakTamil("காந்த விசைக்கோடுகள் காந்தத்திற்கு வெளியே வடமுனையிலிருந்து தென்முனையை நோக்கிச் செல்லும். காந்தத்திற்கு உள்ளே தென்முனையிலிருந்து வடமுனையை நோக்கிச் செல்லும். மேலும், காந்த விசைக்கோடுகள் ஒன்றையொன்று வெட்டிக்கொள்ளாது. இந்தக் காரணங்களால் ஒத்த துருவங்கள் விலக்குகின்றன; எதிர்த் துருவங்கள் ஈர்க்கின்றன.");
+        });
+
+        // Module 3
+        document.getElementById("btn-flip-suspended-ss").addEventListener("click", () => {
+          earthState.magnetAngle = Math.PI;
+          earthState.angularVelocity = 0.04;
+          playSound("repel");
+        });
+        document.getElementById("btn-spin-earth-compass").addEventListener("click", () => {
+          earthState.magnetAngle = Math.PI * 0.55;
+          earthState.angularVelocity = 0.02;
+          playSound("repel");
+        });
+        document.getElementById("btn-speak-earth").addEventListener("click", () => {
+          speakTamil("புவியின் வட துருவத்தில் புவிக் காந்தத்தின் தென் துருவமும், தென் துருவத்தில் புவிக் காந்தத்தின் வட துருவமும் அமைந்துள்ளன. நடுவில் தொங்கவிடப்பட்ட காந்தத்தை நாம் எதிரெதிரே வரும்படி திருப்பி வைத்தாலும், ஒத்த துருவங்கள் ஒன்றையொன்று விலக்கும் பண்பால் காந்தம் தானாகச் சுழன்று பழைய வடக்கு தெற்கு நிலைக்கே வந்து நிற்கிறது.");
+        });
+
+        // Module 4
+        document.getElementById("btn-toggle-levitate").addEventListener("click", () => {
+          maglevState.levitating = !maglevState.levitating;
+          if (!maglevState.levitating) {
+            maglevState.speed = 0;
+            document.getElementById("range-maglev-speed").value = 0;
+          }
+          playSound(maglevState.levitating ? "attract" : "click");
+          updateMaglevBanner();
+        });
+
+        document.getElementById("range-maglev-speed").addEventListener("input", (e) => {
+          const val = Number(e.target.value);
+          if (val > 0 && !maglevState.levitating) {
+            maglevState.levitating = true;
+          }
+          maglevState.speed = val;
+          updateMaglevBanner();
+        });
+
+        document.getElementById("btn-speak-maglev").addEventListener("click", () => {
+          speakTamil("மேக்லெவ் மின்காந்த ரயிலுக்குச் சக்கரங்கள் கிடையாது. ஒத்த துருவங்கள் ஒன்றையொன்று விலக்குகின்றன என்ற காரணத்தால் இது தண்டவாளத்திற்கு மேலே மிதக்கும். மேலும், வேறு துருவங்கள் ஒன்றையொன்று ஈர்க்கும் பண்பாலும், ஒத்த துருவங்கள் ஒன்றையொன்று விலக்கும் பண்பாலும் இந்த ரயில் முன்னோக்கிச் செல்கிறது. சக்கர உராய்வு இல்லாததால் இதில் ஒலி மாசுபாடு கிடையாது; மணிக்கு 500 கிலோமீட்டர் வேகத்தில் மிக விரைவாகப் பயணிக்கும்.");
+        });
+
+        // Module 5
+        document.getElementById("btn-speak-quiz-reason").addEventListener("click", () => {
+          if (quizState.currentReasonSpeech) {
+            speakTamil(quizState.currentReasonSpeech);
+          }
+        });
+        document.getElementById("btn-next-q").addEventListener("click", () => {
+          if (quizState.idx < questionBank30.length - 1) {
+            quizState.idx++;
+          } else {
+            quizState.idx = 0;
+            quizState.score = 0;
+          }
+          playSound("click");
+          renderQuiz();
+        });
+        document.getElementById("btn-restart-quiz").addEventListener("click", () => {
+          quizState.idx = 0;
+          quizState.score = 0;
+          playSound("click");
+          renderQuiz();
+        });
+
+        // Module 6
+        document.getElementById("btn-restart-tug").addEventListener("click", () => {
+          playSound("click");
+          resetTugGame();
+        });
+
+        // Module 7: Story Controls
+        document.getElementById("btn-story-speak-scene").addEventListener("click", () => {
+          storyState.isPlayingAll = false;
+          speakTamil(storyScenes[storyState.currentScene].text);
+        });
+        document.getElementById("btn-story-play-all").addEventListener("click", () => {
+          playAllStoryScenes();
+        });
+        document.getElementById("btn-story-stop").addEventListener("click", () => {
+          stopStoryAudio();
+        });
+        document.getElementById("btn-demo-no").addEventListener("click", () => {
+          storyState.stickState = "NO";
+          playSound("repel");
+          drawStoryCartoonScene(storyState.currentScene);
+        });
+        document.getElementById("btn-demo-yes").addEventListener("click", () => {
+          storyState.stickState = "YES";
+          playSound("attract");
+          drawStoryCartoonScene(storyState.currentScene);
+        });
+        document.getElementById("btn-prev-scene").addEventListener("click", () => {
+          stopStoryAudio();
+          playSound("click");
+          renderStoryScene((storyState.currentScene - 1 + storyScenes.length) % storyScenes.length);
+        });
+        document.getElementById("btn-next-scene").addEventListener("click", () => {
+          stopStoryAudio();
+          playSound("click");
+          renderStoryScene((storyState.currentScene + 1) % storyScenes.length);
+        });
+        document.getElementById("btn-toggle-full-story").addEventListener("click", () => {
+          const el = document.getElementById("fullStoryText");
+          el.style.display = el.style.display === "block" ? "none" : "block";
+          playSound("click");
+        });
+
+        // PWA Install
+        let deferredPrompt = null;
+        const btnInstall = document.getElementById("btn-install");
+        window.addEventListener("beforeinstallprompt", (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          btnInstall.style.display = "inline-flex";
+        });
+        btnInstall.addEventListener("click", async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          btnInstall.style.display = "none";
+        });
+      }
+
+      function animateLoop() {
+        if (appState.activeMod === "mod-field") renderFieldCanvas();
+        else if (appState.activeMod === "mod-poles") renderPolesCanvas();
+        else if (appState.activeMod === "mod-earth") renderEarthCanvas();
+        else if (appState.activeMod === "mod-maglev") renderMaglevCanvas();
+        else if (appState.activeMod === "mod-tug") renderTugCanvas();
+
+        requestAnimationFrame(animateLoop);
+      }
+
+      window.onload = function () {
+        initPWA();
+        bindCanvasInteractions();
+        bindUIEvents();
+        updateMaglevBanner();
+        renderQuiz();
+        resetTugGame();
+        initStoryDots();
+        renderStoryScene(0);
+        animateLoop();
+      };
+    })();
+  </script>
+</body>
+</html>
